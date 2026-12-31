@@ -11,6 +11,12 @@ struct NoteItem: Identifiable, Codable, Equatable {
 /// 本地偏好与轻量数据仓储，全部数据仅保存在设备本地，不联网、不上传。
 final class ToolStore: ObservableObject {
 
+    @Published var language: String {
+        didSet {
+            defaults.set(language, forKey: Keys.language)
+            L.apply(language)
+        }
+    }
     @Published var appearance: String {
         didSet { defaults.set(appearance, forKey: Keys.appearance) }
     }
@@ -33,6 +39,7 @@ final class ToolStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
+        static let language = "dt_language"
         static let appearance = "dt_appearance"
         static let accent = "dt_accent"
         static let autoCopy = "dt_auto_copy"
@@ -48,17 +55,20 @@ final class ToolStore: ObservableObject {
     }
 
     static let accentPalette: [AccentSwatch] = [
-        AccentSwatch(name: "暮紫", hex: "#6B5CE7"),
-        AccentSwatch(name: "海蓝", hex: "#2F6FED"),
-        AccentSwatch(name: "青碧", hex: "#0EA5A4"),
-        AccentSwatch(name: "森绿", hex: "#2E9E5B"),
-        AccentSwatch(name: "琥珀", hex: "#E08A1E"),
-        AccentSwatch(name: "珊瑚", hex: "#E5574F"),
-        AccentSwatch(name: "玫红", hex: "#D9468F"),
-        AccentSwatch(name: "石墨", hex: "#5B6472")
+        AccentSwatch(name: L.t("暮紫"), hex: "#6B5CE7"),
+        AccentSwatch(name: L.t("海蓝"), hex: "#2F6FED"),
+        AccentSwatch(name: L.t("青碧"), hex: "#0EA5A4"),
+        AccentSwatch(name: L.t("森绿"), hex: "#2E9E5B"),
+        AccentSwatch(name: L.t("琥珀"), hex: "#E08A1E"),
+        AccentSwatch(name: L.t("珊瑚"), hex: "#E5574F"),
+        AccentSwatch(name: L.t("玫红"), hex: "#D9468F"),
+        AccentSwatch(name: L.t("石墨"), hex: "#5B6472")
     ]
 
     init() {
+        let savedLanguage = defaults.string(forKey: Keys.language) ?? "system"
+        language = savedLanguage
+        L.apply(savedLanguage)
         appearance = defaults.string(forKey: Keys.appearance) ?? "system"
         accentHex = defaults.string(forKey: Keys.accent) ?? "#6B5CE7"
         autoCopy = defaults.object(forKey: Keys.autoCopy) as? Bool ?? true

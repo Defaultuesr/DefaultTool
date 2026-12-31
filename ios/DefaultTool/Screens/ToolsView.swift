@@ -18,7 +18,7 @@ struct ToolsView: View {
             if keyword.isEmpty { return true }
             return route.title.lowercased().contains(keyword)
                 || route.subtitle.lowercased().contains(keyword)
-                || route.category.rawValue.contains(keyword)
+                || route.category.title.localizedCaseInsensitiveContains(keyword)
         }
     }
 
@@ -34,7 +34,7 @@ struct ToolsView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     Toggle(isOn: $favoritesOnly) {
-                        Label("仅看收藏", systemImage: "star.fill")
+                        Label(L.t("仅看收藏"), systemImage: "star.fill")
                             .font(.subheadline)
                     }
                     .tint(store.accentColor)
@@ -46,17 +46,17 @@ struct ToolsView: View {
                     )
 
                     if groups.isEmpty {
-                        SectionCard(title: "暂无工具") {
+                        SectionCard(title: L.t("暂无工具")) {
                             Text(favoritesOnly
-                                 ? "还没有收藏任何工具，点击工具右侧的星标即可收藏。"
-                                 : "没有匹配的工具。")
+                                 ? L.t("还没有收藏任何工具，点击工具右侧的星标即可收藏。")
+                                 : L.t("没有匹配的工具。"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
                     }
 
                     ForEach(groups) { group in
-                        SectionCard(title: "\(group.category.rawValue) · \(group.routes.count)", icon: group.category.icon) {
+                        SectionCard(title: "\(group.category.title) · \(group.routes.count)", icon: group.category.icon) {
                             ToolRowList(routes: group.routes, showFavorite: true)
                         }
                     }
@@ -64,11 +64,11 @@ struct ToolsView: View {
                 .pagePadding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("工具")
+            .navigationTitle(L.t("工具"))
             .navigationDestination(for: ToolRoute.self) { route in
                 ToolDetailView(route: route)
             }
-            .searchable(text: $query, prompt: "搜索工具名称或功能")
+            .searchable(text: $query, prompt: L.t("搜索工具名称或功能"))
             .scrollDismissesKeyboard(.interactively)
         }
     }

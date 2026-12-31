@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.os.Environment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,7 +71,7 @@ fun FilesScreen(showMessage: (String) -> Unit) {
     }
 
     val crumbs = buildList {
-        add(BreadcrumbItem("", "内部存储"))
+        add(BreadcrumbItem("", Loc.t("内部存储")))
         val rel = current.absolutePath.removePrefix(root.absolutePath).trimStart('/')
         if (rel.isNotEmpty()) {
             var path = ""
@@ -84,7 +86,7 @@ fun FilesScreen(showMessage: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SmallTitle("存储浏览")
+        SmallTitle(Loc.t("存储浏览"))
         BreadcrumbBar(
             items = crumbs,
             highlightIndex = crumbs.lastIndex,
@@ -97,21 +99,21 @@ fun FilesScreen(showMessage: (String) -> Unit) {
 
         PullToRefresh(
             isRefreshing = refreshing,
-            onRefresh = { refreshing = true; refresh(current); refreshing = false; showMessage("目录已刷新") },
+            onRefresh = { refreshing = true; refresh(current); refreshing = false; showMessage(Loc.t("目录已刷新")) },
             pullToRefreshState = pullState,
             modifier = Modifier.fillMaxWidth().height(100.dp)
         ) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(12.dp)) {
-                    Text("当前目录：${current.absolutePath}", style = MiuixTheme.textStyles.footnote2)
-                    Text("共 ${entries.size} 项", style = MiuixTheme.textStyles.body2)
+                    Text(Loc.f("当前目录：%s", current.absolutePath), style = MiuixTheme.textStyles.footnote2)
+                    Text(Loc.f("共 %d 项", entries.size), style = MiuixTheme.textStyles.body2)
                 }
             }
         }
 
         if (entries.isEmpty()) {
             Card(modifier = Modifier.fillMaxWidth()) {
-                Text("此目录为空或无权访问", style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(16.dp))
+                Text(Loc.t("此目录为空或无权访问"), style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(16.dp))
             }
         } else {
             LazyColumn(modifier = Modifier.fillMaxWidth().height(430.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -128,7 +130,7 @@ fun FilesScreen(showMessage: (String) -> Unit) {
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(file.name, style = MiuixTheme.textStyles.body1, maxLines = 1)
-                                Text(if (file.isDirectory) "文件夹" else TextTools.formatBytes(file.length()),
+                                Text(if (file.isDirectory) Loc.t("文件夹") else TextTools.formatBytes(file.length()),
                                     style = MiuixTheme.textStyles.footnote2)
                             }
                         }
@@ -138,10 +140,10 @@ fun FilesScreen(showMessage: (String) -> Unit) {
             }
         }
 
-        SmallTitle("大文件扫描（只读）")
+        SmallTitle(Loc.t("大文件扫描（只读）"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("扫描内部存储中体积最大的文件，仅本地统计，不会删除任何内容。", style = MiuixTheme.textStyles.body2)
+                Text(Loc.t("扫描内部存储中体积最大的文件，仅本地统计，不会删除任何内容。"), style = MiuixTheme.textStyles.body2)
                 Button(onClick = {
                     scanProgress = 0f
                     scope.launch(Dispatchers.IO) {
@@ -149,10 +151,10 @@ fun FilesScreen(showMessage: (String) -> Unit) {
                         withContext(Dispatchers.Main) {
                             largeFiles = result
                             scanProgress = 1f
-                            showMessage("扫描完成，找到 ${result.size} 个大文件")
+                            showMessage(Loc.f("扫描完成，找到 %d 个大文件", result.size))
                         }
                     }
-                }) { Text("开始扫描") }
+                }) { Text(Loc.t("开始扫描")) }
                 if (scanProgress >= 0f) LinearProgressIndicator(progress = scanProgress, modifier = Modifier.fillMaxWidth())
                 largeFiles.forEach { file ->
                     BasicComponent(
@@ -168,8 +170,8 @@ fun FilesScreen(showMessage: (String) -> Unit) {
 
     OverlayDialog(
         show = detailFile != null,
-        title = detailFile?.name ?: "文件信息",
-        summary = "文件属性与哈希校验",
+        title = detailFile?.name ?: Loc.t("文件信息"),
+        summary = Loc.t("文件属性与哈希校验"),
         onDismissRequest = { detailFile = null }
     ) {
         Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
@@ -179,7 +181,7 @@ fun FilesScreen(showMessage: (String) -> Unit) {
                 Spacer(Modifier.height(6.dp))
             }
             Spacer(Modifier.height(8.dp))
-            TextButton(text = "关闭", onClick = { detailFile = null }, modifier = Modifier.fillMaxWidth())
+            TextButton(text = Loc.t("关闭"), onClick = { detailFile = null }, modifier = Modifier.fillMaxWidth())
         }
     }
 }

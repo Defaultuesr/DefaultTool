@@ -55,7 +55,8 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             TAG="$GITHUB_REF_NAME"
           else
-            TAG="v1.0.0"
+            VER=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+            TAG="v$VER"
           fi
           cp app/build/outputs/apk/release/app-release.apk "DefaultTool-v${TAG#v}.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then

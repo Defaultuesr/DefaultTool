@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.foundation.Image
@@ -51,7 +53,7 @@ import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.basic.rememberPullToRefreshState
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-private val DEVICE_TABS = listOf("设备信息", "应用管理", "系统入口")
+private val DEVICE_TABS = listOf(Loc.t("设备信息"), Loc.t("应用管理"), Loc.t("系统入口"))
 
 @Composable
 fun DeviceScreen(showMessage: (String) -> Unit) {
@@ -76,16 +78,16 @@ private fun DeviceInfoTab(showMessage: (String) -> Unit) {
     val pullState = rememberPullToRefreshState()
     PullToRefresh(
         isRefreshing = refreshing,
-        onRefresh = { refreshing = true; rows = DeviceTools.deviceInfo(context); refreshing = false; showMessage("设备信息已刷新") },
+        onRefresh = { refreshing = true; rows = DeviceTools.deviceInfo(context); refreshing = false; showMessage(Loc.t("设备信息已刷新")) },
         pullToRefreshState = pullState,
         modifier = Modifier.fillMaxWidth().height(140.dp)
     ) {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(AppIcons.Device, contentDescription = "设备信息")
+                    Icon(AppIcons.Device, contentDescription = Loc.t("设备信息"))
                     Spacer(Modifier.width(8.dp))
-                    Text("硬件与系统概览", style = MiuixTheme.textStyles.subtitle)
+                    Text(Loc.t("硬件与系统概览"), style = MiuixTheme.textStyles.subtitle)
                 }
                 Spacer(Modifier.height(8.dp))
                 rows.forEach { row ->
@@ -120,12 +122,12 @@ private fun AppManagerTab(showMessage: (String) -> Unit) {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SearchBar(
-            inputField = { TextField(value = query, onValueChange = { query = it }, label = "搜索应用名称或包名", modifier = Modifier.fillMaxWidth()) },
+            inputField = { TextField(value = query, onValueChange = { query = it }, label = Loc.t("搜索应用名称或包名"), modifier = Modifier.fillMaxWidth()) },
             expanded = expanded, onExpandedChange = { expanded = it }, modifier = Modifier.fillMaxWidth(),
-            content = { Text("共 ${apps.size} 个应用", style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(12.dp)) }
+            content = { Text(Loc.f("共 %d 个应用", apps.size), style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(12.dp)) }
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("显示系统应用", style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
+            Text(Loc.t("显示系统应用"), style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
             Switch(checked = includeSystem, onCheckedChange = { includeSystem = it })
         }
         if (loading) {
@@ -133,14 +135,14 @@ private fun AppManagerTab(showMessage: (String) -> Unit) {
                 Row(modifier = Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                     Spacer(Modifier.width(12.dp))
-                    Text("正在读取应用列表…", style = MiuixTheme.textStyles.body2)
+                    Text(Loc.t("正在读取应用列表…"), style = MiuixTheme.textStyles.body2)
                 }
             }
         } else {
             val filtered = apps.filter {
                 query.isBlank() || it.label.contains(query, true) || it.packageName.contains(query, true)
             }
-            SmallTitle("应用列表（${filtered.size}）")
+            SmallTitle(Loc.f("应用列表（%d）", filtered.size))
             LazyColumn(modifier = Modifier.fillMaxWidth().height(700.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 items(filtered, key = { it.packageName }) { app ->
                     Card(modifier = Modifier.fillMaxWidth()) {
@@ -157,11 +159,11 @@ private fun AppManagerTab(showMessage: (String) -> Unit) {
                                 Text("${app.packageName} · v${app.versionName} · ${"%.1f".format(DeviceTools.appSizeMB(app.apkPath))} MB",
                                     style = MiuixTheme.textStyles.footnote2, maxLines = 1)
                             }
-                            TextButton(text = "详情", onClick = {
+                            TextButton(text = Loc.t("详情"), onClick = {
                                 runCatching {
                                     context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                         android.net.Uri.parse("package:${app.packageName}")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-                                }.onFailure { showMessage("无法打开应用详情") }
+                                }.onFailure { showMessage(Loc.t("无法打开应用详情")) }
                             })
                         }
                     }
@@ -176,14 +178,14 @@ private fun ShortcutsTab(showMessage: (String) -> Unit) {
     val context = LocalContext.current
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SmallTitle("系统设置快捷入口")
+        SmallTitle(Loc.t("系统设置快捷入口"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column {
                 DeviceTools.systemShortcuts.forEach { shortcut ->
                     BasicComponent(title = shortcut.title, summary = shortcut.summary, onClick = {
                         runCatching { context.startActivity(DeviceTools.shortcutIntent(shortcut.action)) }
-                            .onSuccess { showMessage("已打开 ${shortcut.title}") }
-                            .onFailure { showMessage("当前设备不支持该入口") }
+                            .onSuccess { showMessage(Loc.f("已打开 %s", shortcut.title)) }
+                            .onFailure { showMessage(Loc.t("当前设备不支持该入口")) }
                     })
                     HorizontalDivider()
                 }

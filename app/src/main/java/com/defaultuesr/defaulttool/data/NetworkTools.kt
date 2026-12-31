@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.data
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -21,17 +23,17 @@ object NetworkTools {
         val network = cm.activeNetwork
         val caps = network?.let { cm.getNetworkCapabilities(it) }
         val transport = when {
-            caps == null -> "未连接"
+            caps == null -> Loc.t("未连接")
             caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "WLAN"
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "移动数据"
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "以太网"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> Loc.t("移动数据")
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> Loc.t("以太网")
             caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) -> "VPN"
-            else -> "其他"
+            else -> Loc.t("其他")
         }
-        val rows = mutableListOf(InfoRow("当前网络", transport))
+        val rows = mutableListOf(InfoRow(Loc.t("当前网络"), transport))
         if (caps != null) {
-            rows += InfoRow("下行/上行估算", "${caps.linkDownstreamBandwidthKbps / 1000} / ${caps.linkUpstreamBandwidthKbps / 1000} Mbps")
-            rows += InfoRow("网络验证", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) "可访问互联网" else "无互联网")
+            rows += InfoRow(Loc.t("下行/上行估算"), "${caps.linkDownstreamBandwidthKbps / 1000} / ${caps.linkUpstreamBandwidthKbps / 1000} Mbps")
+            rows += InfoRow(Loc.t("网络验证"), if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) Loc.t("可访问互联网") else Loc.t("无互联网"))
         }
         if (transport == "WLAN") {
             val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
@@ -40,12 +42,12 @@ object NetworkTools {
             rows += InfoRow("BSSID", info.bssid ?: "—")
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
                 @Suppress("DEPRECATION")
-                rows += InfoRow("IP 地址", intToIp(info.ipAddress))
+                rows += InfoRow(Loc.t("IP 地址"), intToIp(info.ipAddress))
             }
-            rows += InfoRow("链路速率", "${info.linkSpeed} Mbps")
-            rows += InfoRow("信号强度", "${info.rssi} dBm")
+            rows += InfoRow(Loc.t("链路速率"), "${info.linkSpeed} Mbps")
+            rows += InfoRow(Loc.t("信号强度"), "${info.rssi} dBm")
         }
-        rows += localIps().map { InfoRow("本机地址", it) }
+        rows += localIps().map { InfoRow(Loc.t("本机地址"), it) }
         return rows
     }
 
@@ -68,7 +70,7 @@ object NetworkTools {
 
     fun ping(host: String, count: Int = 2): PingResult {
         val target = host.trim()
-        if (target.isBlank()) return PingResult(target, false, null, "请输入主机地址")
+        if (target.isBlank()) return PingResult(target, false, null, Loc.t("请输入主机地址"))
         val start = System.nanoTime()
         return runCatching {
             val cmd = arrayOf("/system/bin/ping", "-c", count.toString(), "-W", "2", target)
@@ -79,19 +81,19 @@ object NetworkTools {
             val elapsed = (System.nanoTime() - start) / 1_000_000L
             val ms = Regex("time[=<]([0-9.]+)\\s*ms").find(out)?.groupValues?.get(1)?.toDoubleOrNull()?.toLong()
             PingResult(target, code == 0, ms ?: if (code == 0) elapsed else null,
-                (out + err).trim().ifBlank { if (code == 0) "连通" else "无法连通" })
-        }.getOrElse { PingResult(target, false, null, "Ping 不可用：${it.message}") }
+                (out + err).trim().ifBlank { if (code == 0) Loc.t("连通") else Loc.t("无法连通") })
+        }.getOrElse { PingResult(target, false, null, Loc.f("Ping 不可用：%s", it.message ?: "")) }
     }
 
     fun checkPort(host: String, port: Int, timeoutMs: Int = 2000): String = runCatching {
-        require(port in 1..65535) { "端口范围 1-65535" }
+        require(port in 1..65535) { Loc.t("端口范围 1-65535") }
         val start = System.nanoTime()
         Socket().use { socket ->
             socket.connect(InetSocketAddress(host.trim(), port), timeoutMs)
         }
         val ms = (System.nanoTime() - start) / 1_000_000L
-        "端口 $port 开放 · 握手耗时 ${ms} ms"
-    }.getOrElse { "端口 ${port} 不可用：${it.message}" }
+        Loc.f("端口 %d 开放 · 握手耗时 %d ms", port, ms)
+    }.getOrElse { Loc.f("端口 %d 不可用：%s", port, it.message ?: "") }
 
     fun publicIp(): String = runCatching {
         val conn = URL("https://api.ipify.org").openConnection() as HttpURLConnection
@@ -99,7 +101,7 @@ object NetworkTools {
         conn.readTimeout = 4000
         conn.requestMethod = "GET"
         conn.inputStream.bufferedReader().use { it.readText().trim() }
-    }.getOrElse { "获取失败：${it.message}" }
+    }.getOrElse { Loc.f("获取失败：%s", it.message ?: "") }
 
     val commonPorts = listOf(
         "21 FTP", "22 SSH", "23 Telnet", "53 DNS", "80 HTTP", "443 HTTPS",

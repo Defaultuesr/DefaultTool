@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,19 +54,19 @@ fun NetworkToolsPanel(showMessage: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SmallTitle("当前网络状态")
+        SmallTitle(Loc.t("当前网络状态"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp)) {
                 summary.forEach { InfoLine(it.label, it.value); HorizontalDivider() }
             }
         }
 
-        SmallTitle("Ping / DNS / 端口探测")
+        SmallTitle(Loc.t("Ping / DNS / 端口探测"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextField(value = host, onValueChange = { host = it }, label = "主机域名或 IP", modifier = Modifier.fillMaxWidth())
+                TextField(value = host, onValueChange = { host = it }, label = Loc.t("主机域名或 IP"), modifier = Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("端口：$port", style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
+                    Text(Loc.f("端口：%d", port), style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
                     NumberPicker(value = port, onValueChange = { port = it }, range = 1..65535, modifier = Modifier.height(110.dp))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -73,7 +75,7 @@ fun NetworkToolsPanel(showMessage: (String) -> Unit) {
                         scope.launch(Dispatchers.IO) {
                             val r = NetworkTools.ping(host)
                             withContext(Dispatchers.Main) {
-                                output = "${r.host} · ${if (r.ok) "连通 ${r.ms ?: "-"} ms" else "不可达"}\n${r.output}"
+                                output = Loc.f("%s · %s\n%s", r.host, if (r.ok) Loc.f("连通 %s ms", (r.ms ?: "-").toString()) else Loc.t("不可达"), r.output)
                                 busy = false
                             }
                         }
@@ -83,12 +85,12 @@ fun NetworkToolsPanel(showMessage: (String) -> Unit) {
                         scope.launch(Dispatchers.IO) {
                             val ips = NetworkTools.dnsLookup(host)
                             withContext(Dispatchers.Main) {
-                                output = "$host 解析结果：\n" + ips.joinToString("\n").ifBlank { "解析失败或无记录" }
+                                output = Loc.f("%s 解析结果：\n", host) + ips.joinToString("\n").ifBlank { Loc.t("解析失败或无记录") }
                                 busy = false
                             }
                         }
                     })
-                    TextButton(text = "端口", onClick = {
+                    TextButton(text = Loc.t("端口"), onClick = {
                         busy = true
                         scope.launch(Dispatchers.IO) {
                             val res = NetworkTools.checkPort(host, port)
@@ -97,11 +99,11 @@ fun NetworkToolsPanel(showMessage: (String) -> Unit) {
                     })
                     if (busy) InfiniteProgressIndicator(modifier = Modifier.size(20.dp))
                 }
-                TextButton(text = "查询公网 IP", onClick = {
+                TextButton(text = Loc.t("查询公网 IP"), onClick = {
                     busy = true
                     scope.launch(Dispatchers.IO) {
                         val ip = NetworkTools.publicIp()
-                        withContext(Dispatchers.Main) { output = "公网 IP：$ip"; busy = false }
+                        withContext(Dispatchers.Main) { output = Loc.f("公网 IP：%s", ip); busy = false }
                     }
                 })
                 if (output.isNotBlank()) {
@@ -111,7 +113,7 @@ fun NetworkToolsPanel(showMessage: (String) -> Unit) {
             }
         }
 
-        SmallTitle("常用端口")
+        SmallTitle(Loc.t("常用端口"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp)) {
                 NetworkTools.commonPorts.chunked(2).forEach { pair ->

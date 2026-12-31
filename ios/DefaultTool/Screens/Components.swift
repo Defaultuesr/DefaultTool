@@ -54,7 +54,7 @@ struct ResultBox: View {
                         copied = true
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
                     } label: {
-                        Label(copied ? "已复制" : "复制", systemImage: copied ? "checkmark" : "doc.on.doc")
+                        Label(copied ? L.t("已复制") : L.t("复制"), systemImage: copied ? "checkmark" : "doc.on.doc")
                             .font(.footnote.weight(.medium))
                     }
                     .buttonStyle(.bordered)

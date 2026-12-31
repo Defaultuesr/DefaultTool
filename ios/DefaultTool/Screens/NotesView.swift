@@ -21,8 +21,8 @@ struct NotesView: View {
     var body: some View {
         ToolPage {
             if store.notes.isEmpty {
-                SectionCard(title: "还没有便签", icon: "note.text") {
-                    Text("点击下方按钮新建一条便签，标题与正文仅保存在本机，不会联网。")
+                SectionCard(title: L.t("还没有便签"), icon: "note.text") {
+                    Text(L.t("点击下方按钮新建一条便签，标题与正文仅保存在本机，不会联网。"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -34,14 +34,14 @@ struct NotesView: View {
                         onEdit: { editorTarget = NoteEditorTarget(note: note) },
                         onCopy: {
                             UIPasteboard.general.string = note.content.isEmpty ? note.title : "\(note.title)\n\(note.content)"
-                            toast = "已复制到剪贴板"
+                            toast = L.t("已复制到剪贴板")
                         },
                         onDelete: { pendingDelete = note }
                     )
                 }
             }
 
-            AccentButton(title: "新建便签", icon: "square.and.pencil") {
+            AccentButton(title: L.t("新建便签"), icon: "square.and.pencil") {
                 editorTarget = NoteEditorTarget(note: nil)
             }
         }
@@ -51,20 +51,20 @@ struct NotesView: View {
                 .environmentObject(store)
         }
         .confirmationDialog(
-            "删除便签「\(pendingDelete?.title ?? "")」？",
+            L.f("删除便签「%s」？", pendingDelete?.title ?? ""),
             isPresented: Binding(
                 get: { pendingDelete != nil },
                 set: { if !$0 { pendingDelete = nil } }
             ),
             titleVisibility: .visible
         ) {
-            Button("删除", role: .destructive) {
+            Button(L.t("删除"), role: .destructive) {
                 if let target = pendingDelete {
                     store.deleteNote(target)
                 }
                 pendingDelete = nil
             }
-            Button("取消", role: .cancel) { pendingDelete = nil }
+            Button(L.t("取消"), role: .cancel) { pendingDelete = nil }
         }
     }
 }
@@ -80,7 +80,7 @@ struct NoteCard: View {
         SectionCard {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(note.title.isEmpty ? "未命名便签" : note.title)
+                    Text(note.title.isEmpty ? L.t("未命名便签") : note.title)
                         .font(.headline)
                     if !note.content.isEmpty {
                         Text(note.content)
@@ -98,17 +98,17 @@ struct NoteCard: View {
                     Button {
                         onEdit()
                     } label: {
-                        Label("编辑", systemImage: "pencil")
+                        Label(L.t("编辑"), systemImage: "pencil")
                     }
                     Button {
                         onCopy()
                     } label: {
-                        Label("复制内容", systemImage: "doc.on.doc")
+                        Label(L.t("复制内容"), systemImage: "doc.on.doc")
                     }
                     Button(role: .destructive) {
                         onDelete()
                     } label: {
-                        Label("删除", systemImage: "trash")
+                        Label(L.t("删除"), systemImage: "trash")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -134,28 +134,28 @@ struct NoteEditorSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    SectionCard(title: "标题") {
-                        TextField("给便签起个标题", text: $title)
+                    SectionCard(title: L.t("标题")) {
+                        TextField(L.t("给便签起个标题"), text: $title)
                             .inputBox()
                     }
-                    SectionCard(title: "内容") {
-                        MultiLineInput(placeholder: "写点什么…", text: $content, minHeight: 180, monospaced: false)
+                    SectionCard(title: L.t("内容")) {
+                        MultiLineInput(placeholder: L.t("写点什么…"), text: $content, minHeight: 180, monospaced: false)
                     }
                 }
                 .pagePadding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(note == nil ? "新建便签" : "编辑便签")
+            .navigationTitle(note == nil ? L.t("新建便签") : L.t("编辑便签"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("取消") { dismiss() }
+                    Button(L.t("取消")) { dismiss() }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("保存") {
+                    Button(L.t("保存")) {
                         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
                         store.addNote(
-                            title: trimmedTitle.isEmpty ? "未命名便签" : trimmedTitle,
+                            title: trimmedTitle.isEmpty ? L.t("未命名便签") : trimmedTitle,
                             content: content,
                             editing: note
                         )

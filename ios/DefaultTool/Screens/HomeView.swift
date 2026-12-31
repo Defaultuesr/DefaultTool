@@ -10,7 +10,7 @@ struct HomeView: View {
         return ToolRoute.allCases.filter {
             $0.title.lowercased().contains(keyword)
                 || $0.subtitle.lowercased().contains(keyword)
-                || $0.category.rawValue.contains(keyword)
+                || $0.category.title.localizedCaseInsensitiveContains(keyword)
         }
     }
 
@@ -25,10 +25,10 @@ struct HomeView: View {
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<11: return "早上好"
-        case 11..<14: return "中午好"
-        case 14..<18: return "下午好"
-        default: return "晚上好"
+        case 5..<11: return L.t("早上好")
+        case 11..<14: return L.t("中午好")
+        case 14..<18: return L.t("下午好")
+        default: return L.t("晚上好")
         }
     }
 
@@ -40,13 +40,13 @@ struct HomeView: View {
 
                     if !query.trimmingCharacters(in: .whitespaces).isEmpty {
                         if searchResults.isEmpty {
-                            SectionCard(title: "搜索结果") {
-                                Text("没有找到匹配的工具，换个关键词试试。")
+                            SectionCard(title: L.t("搜索结果")) {
+                                Text(L.t("没有找到匹配的工具，换个关键词试试。"))
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
                         } else {
-                            SectionCard(title: "搜索结果 · \(searchResults.count)") {
+                            SectionCard(title: L.f("搜索结果 · %d", searchResults.count)) {
                                 ToolRowList(routes: searchResults, showFavorite: true)
                             }
                         }
@@ -55,13 +55,13 @@ struct HomeView: View {
                         quickGrid
 
                         if !recentRoutes.isEmpty {
-                            SectionCard(title: "最近使用", icon: "clock.arrow.circlepath") {
+                            SectionCard(title: L.t("最近使用"), icon: "clock.arrow.circlepath") {
                                 ToolRowList(routes: Array(recentRoutes.prefix(5)), showFavorite: false)
                             }
                         }
 
                         if !favoriteRoutes.isEmpty {
-                            SectionCard(title: "我的收藏", icon: "star.fill") {
+                            SectionCard(title: L.t("我的收藏"), icon: "star.fill") {
                                 ToolRowList(routes: favoriteRoutes, showFavorite: true)
                             }
                         }
@@ -69,7 +69,7 @@ struct HomeView: View {
                         ForEach(ToolCategory.allCases) { category in
                             let routes = ToolRoute.tools(in: category)
                             if !routes.isEmpty {
-                                SectionCard(title: "\(category.rawValue) · \(routes.count)", icon: category.icon) {
+                                SectionCard(title: "\(category.title) · \(routes.count)", icon: category.icon) {
                                     ToolRowList(routes: routes, showFavorite: true)
                                 }
                             }
@@ -92,7 +92,7 @@ struct HomeView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
-            TextField("搜索 \(ToolRoute.allCases.count) 个工具", text: $query)
+            TextField(L.f("搜索 %d 个工具", ToolRoute.allCases.count), text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -125,9 +125,9 @@ struct HomeView: View {
                     .foregroundStyle(store.accentColor)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(greeting)，欢迎使用 DefaultTool")
+                Text(L.f("%s，欢迎使用 DefaultTool", greeting))
                     .font(.headline)
-                Text("\(ToolRoute.allCases.count) 个离线工具 · 数据仅保存在本机")
+                Text(L.f("%d 个离线工具 · 数据仅保存在本机", ToolRoute.allCases.count))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

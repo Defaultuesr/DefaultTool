@@ -24,7 +24,7 @@ enum NetworkTools {
 
     /// 本机局域网 IPv4（优先 en0）
     static func localIPAddress() -> String {
-        var fallback = "未连接"
+        var fallback = L.t("未连接")
         var ifaddr: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&ifaddr) == 0, let first = ifaddr else { return fallback }
         defer { freeifaddrs(ifaddr) }
@@ -46,7 +46,7 @@ enum NetworkTools {
                 if result == 0 {
                     let ip = String(cString: host)
                     if name == "en0" { return ip }
-                    if fallback == "未连接", name.hasPrefix("en") || name.hasPrefix("pdp_ip") {
+                    if fallback == L.t("未连接"), name.hasPrefix("en") || name.hasPrefix("pdp_ip") {
                         fallback = ip
                     }
                 }
@@ -68,14 +68,14 @@ enum NetworkTools {
                     if path.status == .satisfied {
                         var parts: [String] = []
                         if path.usesInterfaceType(.wifi) { parts.append("Wi-Fi") }
-                        if path.usesInterfaceType(.cellular) { parts.append("蜂窝网络") }
-                        if path.usesInterfaceType(.wiredEthernet) { parts.append("有线网络") }
-                        if path.usesInterfaceType(.other) { parts.append("其它") }
-                        if path.isExpensive { parts.append("按流量计费") }
-                        if path.isConstrained { parts.append("低数据模式") }
-                        continuation.resume(returning: parts.isEmpty ? "已连接" : parts.joined(separator: " · "))
+                        if path.usesInterfaceType(.cellular) { parts.append(L.t("蜂窝网络")) }
+                        if path.usesInterfaceType(.wiredEthernet) { parts.append(L.t("有线网络")) }
+                        if path.usesInterfaceType(.other) { parts.append(L.t("其它")) }
+                        if path.isExpensive { parts.append(L.t("按流量计费")) }
+                        if path.isConstrained { parts.append(L.t("低数据模式")) }
+                        continuation.resume(returning: parts.isEmpty ? L.t("已连接") : parts.joined(separator: " · "))
                     } else {
-                        continuation.resume(returning: "未连接")
+                        continuation.resume(returning: L.t("未连接"))
                     }
                 }
             }
@@ -98,9 +98,9 @@ enum NetworkTools {
                !text.isEmpty {
                 return text
             }
-            return "查询失败"
+            return L.t("查询失败")
         } catch {
-            return "查询失败：\(error.localizedDescription)"
+            return L.f("查询失败：%s", error.localizedDescription)
         }
     }
 
@@ -108,10 +108,10 @@ enum NetworkTools {
     static func probe(host: String, port: Int, timeout: TimeInterval = 4) async -> PortProbeResult {
         let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            return PortProbeResult(open: false, elapsed: 0, message: "请输入主机地址")
+            return PortProbeResult(open: false, elapsed: 0, message: L.t("请输入主机地址"))
         }
         guard let nwPort = NWEndpoint.Port(rawValue: UInt16(port)) else {
-            return PortProbeResult(open: false, elapsed: 0, message: "端口范围应为 1-65535")
+            return PortProbeResult(open: false, elapsed: 0, message: L.t("端口范围应为 1-65535"))
         }
         return await withCheckedContinuation { (continuation: CheckedContinuation<PortProbeResult, Never>) in
             let start = Date()
@@ -131,7 +131,7 @@ enum NetworkTools {
                         continuation.resume(returning: PortProbeResult(
                             open: true,
                             elapsed: elapsed,
-                            message: "端口开放，建立连接耗时 \(String(format: "%.1f", elapsed * 1000)) ms"
+                            message: L.f("端口开放，建立连接耗时 %.1f ms", elapsed * 1000)
                         ))
                     }
                 case .failed(let error):
@@ -141,7 +141,7 @@ enum NetworkTools {
                         continuation.resume(returning: PortProbeResult(
                             open: false,
                             elapsed: elapsed,
-                            message: "连接失败：\(error.localizedDescription)"
+                            message: L.f("连接失败：%s", error.localizedDescription)
                         ))
                     }
                 case .waiting(let error):
@@ -152,7 +152,7 @@ enum NetworkTools {
                         continuation.resume(returning: PortProbeResult(
                             open: false,
                             elapsed: elapsed,
-                            message: "无法连接：\(error.localizedDescription)"
+                            message: L.f("无法连接：%s", error.localizedDescription)
                         ))
                     }
                 default:
@@ -167,7 +167,7 @@ enum NetworkTools {
                     continuation.resume(returning: PortProbeResult(
                         open: false,
                         elapsed: elapsed,
-                        message: "连接超时（\(String(format: "%.0f", timeout)) 秒）"
+                        message: L.f("连接超时（%.0f 秒）", timeout)
                     ))
                 }
             }
@@ -177,7 +177,7 @@ enum NetworkTools {
     /// DNS 解析：返回全部 IPv4 / IPv6 地址
     static func resolve(host: String) async -> [String] {
         let domain = host.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !domain.isEmpty else { return ["请输入域名"] }
+        guard !domain.isEmpty else { return [L.t("请输入域名")] }
         return await withCheckedContinuation { (continuation: CheckedContinuation<[String], Never>) in
             DispatchQueue.global(qos: .userInitiated).async {
                 var hints = addrinfo()
@@ -186,7 +186,7 @@ enum NetworkTools {
                 var result: UnsafeMutablePointer<addrinfo>?
                 let status = getaddrinfo(domain, nil, &hints, &result)
                 guard status == 0, let first = result else {
-                    continuation.resume(returning: ["解析失败：无法解析 \(domain)"])
+                    continuation.resume(returning: [L.f("解析失败：无法解析 %s", domain)])
                     return
                 }
                 defer { freeaddrinfo(first) }
@@ -210,7 +210,7 @@ enum NetworkTools {
                     }
                     pointer = current.pointee.ai_next
                 }
-                continuation.resume(returning: addresses.isEmpty ? ["未解析到地址"] : addresses)
+                continuation.resume(returning: addresses.isEmpty ? [L.t("未解析到地址")] : addresses)
             }
         }
     }

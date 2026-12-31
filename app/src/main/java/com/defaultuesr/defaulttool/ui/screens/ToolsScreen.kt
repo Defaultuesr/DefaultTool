@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,7 +13,7 @@ import com.defaultuesr.defaulttool.data.ToolStore
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.TabRow
 
-private val TOOL_TABS = listOf("文本与计算", "图像与二维码", "网络诊断", "便签剪贴板")
+private val TOOL_TABS = listOf(Loc.t("文本与计算"), Loc.t("图像与二维码"), Loc.t("网络诊断"), Loc.t("便签剪贴板"))
 
 @Composable
 fun ToolsScreen(

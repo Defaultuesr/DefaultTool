@@ -61,7 +61,7 @@ struct CalculatorView: View {
             SectionCard {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Text("表达式")
+                        Text(L.t("表达式"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -73,7 +73,7 @@ struct CalculatorView: View {
                         .buttonStyle(.bordered)
                         .controlSize(.mini)
                     }
-                    TextField("例如 sqrt(2)*pi^2+3", text: $expression)
+                    TextField(L.t("例如 sqrt(2)*pi^2+3"), text: $expression)
                         .font(.system(size: 26, weight: .medium, design: .rounded))
                         .keyboardType(.asciiCapable)
                         .textInputAutocapitalization(.never)
@@ -84,7 +84,7 @@ struct CalculatorView: View {
                         }
                     Divider()
                     HStack(alignment: .firstTextBaseline) {
-                        Text("结果")
+                        Text(L.t("结果"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -138,7 +138,7 @@ struct CalculatorView: View {
             if !expression.isEmpty { expression.removeLast() }
         case "__equals__":
             let value = Calculator.evaluate(expression)
-            if !value.isEmpty && !value.hasPrefix("表达式错误") && !value.hasPrefix("结果超出范围") {
+            if !value.isEmpty && !value.hasPrefix(L.t("表达式错误")) && !value.hasPrefix(L.t("结果超出范围")) {
                 expression = value
                 result = value
             }

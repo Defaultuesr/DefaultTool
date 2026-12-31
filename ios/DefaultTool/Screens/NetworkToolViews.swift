@@ -11,14 +11,14 @@ struct NetworkInfoView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "连接状态", icon: "wifi") {
-                KeyValueRow(label: "网络类型", value: status.isEmpty ? "检测中…" : status)
+            SectionCard(title: L.t("连接状态"), icon: "wifi") {
+                KeyValueRow(label: L.t("网络类型"), value: status.isEmpty ? L.t("检测中…") : status)
                 Divider()
-                KeyValueRow(label: "局域网 IP", value: localIP)
+                KeyValueRow(label: L.t("局域网 IP"), value: localIP)
                 Divider()
-                KeyValueRow(label: "公网 IP", value: publicIP.isEmpty ? (loading ? "查询中…" : "—") : publicIP)
+                KeyValueRow(label: L.t("公网 IP"), value: publicIP.isEmpty ? (loading ? L.t("查询中…") : "—") : publicIP)
                 HStack(spacing: 10) {
-                    AccentButton(title: loading ? "刷新中…" : "刷新 IP 信息", icon: "arrow.clockwise", disabled: loading) {
+                    AccentButton(title: loading ? L.t("刷新中…") : L.t("刷新 IP 信息"), icon: "arrow.clockwise", disabled: loading) {
                         loading = true
                         localIP = NetworkTools.localIPAddress()
                         Task {
@@ -31,14 +31,14 @@ struct NetworkInfoView: View {
                             }
                         }
                     }
-                    SecondaryButton(title: "复制全部", icon: "doc.on.doc") {
-                        UIPasteboard.general.string = "局域网 IP：\(localIP)\n公网 IP：\(publicIP)"
+                    SecondaryButton(title: L.t("复制全部"), icon: "doc.on.doc") {
+                        UIPasteboard.general.string = L.f("局域网 IP：%s\n公网 IP：%s", localIP, publicIP)
                     }
                     .frame(width: 110)
                 }
             }
-            SectionCard(title: "说明", icon: "info.circle") {
-                Text("公网 IP 通过 api.ipify.org 查询，仅在点击刷新时访问网络；局域网 IP 从本机网卡读取，不上传任何数据。需要授予「本地网络」权限以完成端口探测和 DNS 解析。")
+            SectionCard(title: L.t("说明"), icon: "info.circle") {
+                Text(L.t("公网 IP 通过 api.ipify.org 查询，仅在点击刷新时访问网络；局域网 IP 从本机网卡读取，不上传任何数据。需要授予「本地网络」权限以完成端口探测和 DNS 解析。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -65,25 +65,25 @@ struct LatencyView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "目标") {
-                TextField("主机名或 IP", text: $host)
+            SectionCard(title: L.t("目标")) {
+                TextField(L.t("主机名或 IP"), text: $host)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .inputBox()
-                TextField("端口，默认 443", text: $portText)
+                TextField(L.t("端口，默认 443"), text: $portText)
                     .keyboardType(.numberPad)
                     .inputBox()
-                AccentButton(title: running ? "测试中…" : "开始测试（4 次）", icon: "speedometer", disabled: running) {
+                AccentButton(title: running ? L.t("测试中…") : L.t("开始测试（4 次）"), icon: "speedometer", disabled: running) {
                     start()
                 }
-                Text("iOS 不允许发送 ICMP 报文，这里通过 TCP 建连耗时衡量到目标主机的网络延迟。")
+                Text(L.t("iOS 不允许发送 ICMP 报文，这里通过 TCP 建连耗时衡量到目标主机的网络延迟。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             if !lines.isEmpty || !summary.isEmpty {
-                SectionCard(title: "测试结果", icon: "chart.bar") {
+                SectionCard(title: L.t("测试结果"), icon: "chart.bar") {
                     ForEach(lines.indices, id: \.self) { index in
                         Text(lines[index])
                             .font(.system(.callout, design: .monospaced))
@@ -103,7 +103,7 @@ struct LatencyView: View {
     private func start() {
         let target = host.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !target.isEmpty, let port = Int(portText), (1...65535).contains(port) else {
-            lines = ["请输入有效的主机和端口"]
+            lines = [L.t("请输入有效的主机和端口")]
             summary = ""
             return
         }
@@ -118,9 +118,9 @@ struct LatencyView: View {
                 await MainActor.run {
                     if result.open {
                         times.append(result.elapsed)
-                        lines.append("第 \(attempt) 次：\(String(format: "%.1f", result.elapsed * 1000)) ms")
+                        lines.append(L.f("第 %d 次：%.1f ms", attempt, result.elapsed * 1000))
                     } else {
-                        lines.append("第 \(attempt) 次：失败（\(result.message)）")
+                        lines.append(L.f("第 %d 次：失败（%s）", attempt, result.message))
                         failure = result.message
                     }
                 }
@@ -130,11 +130,11 @@ struct LatencyView: View {
                 if let minValue = times.min(), let maxValue = times.max() {
                     let avg = times.reduce(0, +) / Double(times.count)
                     summary = String(
-                        format: "%@:%ld 可达 · 最小 %.1f ms / 平均 %.1f ms / 最大 %.1f ms",
+                        format: L.t("%@:%ld 可达 · 最小 %.1f ms / 平均 %.1f ms / 最大 %.1f ms"),
                         target, port, minValue * 1000, avg * 1000, maxValue * 1000
                     )
                 } else {
-                    summary = "目标不可达：\(failure)"
+                    summary = L.f("目标不可达：%s", failure)
                 }
                 running = false
             }
@@ -155,13 +155,13 @@ struct PortProbeView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "探测目标") {
-                TextField("主机名或 IP", text: $host)
+            SectionCard(title: L.t("探测目标")) {
+                TextField(L.t("主机名或 IP"), text: $host)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .inputBox()
-                TextField("端口（1-65535）", text: $portText)
+                TextField(L.t("端口（1-65535）"), text: $portText)
                     .keyboardType(.numberPad)
                     .inputBox()
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -177,19 +177,19 @@ struct PortProbeView: View {
                     }
                     .padding(.horizontal, 2)
                 }
-                AccentButton(title: running ? "探测中…" : "开始探测", icon: "network", disabled: running) {
+                AccentButton(title: running ? L.t("探测中…") : L.t("开始探测"), icon: "network", disabled: running) {
                     probe()
                 }
             }
 
             if let result {
-                SectionCard(title: "探测结果", icon: result.open ? "checkmark.circle" : "xmark.circle") {
+                SectionCard(title: L.t("探测结果"), icon: result.open ? "checkmark.circle" : "xmark.circle") {
                     HStack(spacing: 10) {
                         Image(systemName: result.open ? "checkmark.circle.fill" : "xmark.circle.fill")
                             .font(.title2)
                             .foregroundStyle(result.open ? .green : .red)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(result.open ? "端口开放" : "端口未开放或不可达")
+                            Text(result.open ? L.t("端口开放") : L.t("端口未开放或不可达"))
                                 .font(.headline)
                             Text(result.message)
                                 .font(.footnote)
@@ -204,7 +204,7 @@ struct PortProbeView: View {
     private func probe() {
         let target = host.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !target.isEmpty, let port = Int(portText), (1...65535).contains(port) else {
-            result = PortProbeResult(open: false, elapsed: 0, message: "请输入有效的主机和端口")
+            result = PortProbeResult(open: false, elapsed: 0, message: L.t("请输入有效的主机和端口"))
             return
         }
         running = true
@@ -228,19 +228,19 @@ struct DNSView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "域名") {
-                TextField("例如 example.com", text: $domain)
+            SectionCard(title: L.t("域名")) {
+                TextField(L.t("例如 example.com"), text: $domain)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .inputBox()
-                AccentButton(title: running ? "解析中…" : "开始解析", icon: "antenna.radiowaves.left.and.right", disabled: running) {
+                AccentButton(title: running ? L.t("解析中…") : L.t("开始解析"), icon: "antenna.radiowaves.left.and.right", disabled: running) {
                     resolve()
                 }
             }
 
             if !addresses.isEmpty {
-                SectionCard(title: "解析结果 · \(addresses.count)", icon: "list.bullet") {
+                SectionCard(title: L.f("解析结果 · %d", addresses.count), icon: "list.bullet") {
                     ForEach(addresses, id: \.self) { address in
                         HStack {
                             Text(address)

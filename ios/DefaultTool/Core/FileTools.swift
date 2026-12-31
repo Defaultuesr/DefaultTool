@@ -55,19 +55,19 @@ enum FileTools {
         switch algorithm {
         case "MD5":
             var hasher = Insecure.MD5()
-            guard readChunks(url, { hasher.update(data: $0) }) else { return "无法读取文件" }
+            guard readChunks(url, { hasher.update(data: $0) }) else { return L.t("无法读取文件") }
             return hasher.finalize().map { String(format: "%02x", $0) }.joined()
         case "SHA-1":
             var hasher = Insecure.SHA1()
-            guard readChunks(url, { hasher.update(data: $0) }) else { return "无法读取文件" }
+            guard readChunks(url, { hasher.update(data: $0) }) else { return L.t("无法读取文件") }
             return hasher.finalize().map { String(format: "%02x", $0) }.joined()
         case "SHA-256":
             var hasher = SHA256()
-            guard readChunks(url, { hasher.update(data: $0) }) else { return "无法读取文件" }
+            guard readChunks(url, { hasher.update(data: $0) }) else { return L.t("无法读取文件") }
             return hasher.finalize().map { String(format: "%02x", $0) }.joined()
         default:
             var hasher = SHA512()
-            guard readChunks(url, { hasher.update(data: $0) }) else { return "无法读取文件" }
+            guard readChunks(url, { hasher.update(data: $0) }) else { return L.t("无法读取文件") }
             return hasher.finalize().map { String(format: "%02x", $0) }.joined()
         }
     }
@@ -98,10 +98,10 @@ enum FileTools {
     static func relativePath(for url: URL) -> String {
         let root = documents.path
         let path = url.path
-        if path == root { return "内部存储" }
+        if path == root { return L.t("内部存储") }
         if path.hasPrefix(root) {
             let relative = String(path.dropFirst(root.count))
-            return "内部存储" + relative
+            return L.t("内部存储") + relative
         }
         return url.lastPathComponent
     }

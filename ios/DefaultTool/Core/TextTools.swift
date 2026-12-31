@@ -16,9 +16,9 @@ enum TextTools {
             .replacingOccurrences(of: "\n", with: "")
             .replacingOccurrences(of: "\r", with: "")
         guard let data = Data(base64Encoded: trimmed, options: [.ignoreUnknownCharacters]) else {
-            return "Base64 解码失败：格式不正确"
+            return L.t("Base64 解码失败：格式不正确")
         }
-        return String(data: data, encoding: .utf8) ?? "Base64 解码失败：不是有效的 UTF-8 文本"
+        return String(data: data, encoding: .utf8) ?? L.t("Base64 解码失败：不是有效的 UTF-8 文本")
     }
 
     static func urlEncode(_ input: String) -> String {
@@ -26,7 +26,7 @@ enum TextTools {
     }
 
     static func urlDecode(_ input: String) -> String {
-        input.removingPercentEncoding ?? "URL 解码失败：格式不正确"
+        input.removingPercentEncoding ?? L.t("URL 解码失败：格式不正确")
     }
 
     // MARK: - 哈希
@@ -46,7 +46,7 @@ enum TextTools {
         case "SHA-512":
             digest = Array(SHA512.hash(data: data))
         default:
-            return "不支持的算法：\(algorithm)"
+            return L.f("不支持的算法：%s", algorithm)
         }
         return digest.map { String(format: "%02x", $0) }.joined()
     }
@@ -59,7 +59,7 @@ enum TextTools {
 
     static func aesEncrypt(_ plain: String, secret: String) -> String {
         let key = aesKey(secret)
-        guard !secret.isEmpty else { return "AES 加密失败：密钥不能为空" }
+        guard !secret.isEmpty else { return L.t("AES 加密失败：密钥不能为空") }
         var iv = [UInt8](repeating: 0, count: kCCBlockSizeAES128)
         var rng = SystemRandomNumberGenerator()
         for i in iv.indices { iv[i] = UInt8.random(in: 0...255, using: &rng) }
@@ -77,18 +77,18 @@ enum TextTools {
             &output, output.count,
             &outputLength
         )
-        guard status == kCCSuccess else { return "AES 加密失败：错误码 \(status)" }
+        guard status == kCCSuccess else { return L.f("AES 加密失败：错误码 %d", Int(status)) }
         let cipher = Data(output.prefix(outputLength))
         return Data(iv).base64EncodedString() + ":" + cipher.base64EncodedString()
     }
 
     static func aesDecrypt(_ cipherText: String, secret: String) -> String {
         let parts = cipherText.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: ":")
-        guard parts.count == 2 else { return "AES 解密失败：密文格式应为 <IV>:<密文>" }
+        guard parts.count == 2 else { return L.t("AES 解密失败：密文格式应为 <IV>:<密文>") }
         guard let ivData = Data(base64Encoded: String(parts[0])),
               let cipherData = Data(base64Encoded: String(parts[1])),
               ivData.count == kCCBlockSizeAES128 else {
-            return "AES 解密失败：Base64 数据无效"
+            return L.t("AES 解密失败：Base64 数据无效")
         }
         let key = aesKey(secret)
         var output = [UInt8](repeating: 0, count: cipherData.count + kCCBlockSizeAES128)
@@ -105,25 +105,25 @@ enum TextTools {
                 &outputLength
             )
         }
-        guard status == kCCSuccess else { return "AES 解密失败：密钥错误或数据已损坏" }
-        return String(bytes: output.prefix(outputLength), encoding: .utf8) ?? "AES 解密失败：明文不是有效的 UTF-8 文本"
+        guard status == kCCSuccess else { return L.t("AES 解密失败：密钥错误或数据已损坏") }
+        return String(bytes: output.prefix(outputLength), encoding: .utf8) ?? L.t("AES 解密失败：明文不是有效的 UTF-8 文本")
     }
 
     // MARK: - JSON
 
     static func formatJSON(_ input: String, compact: Bool = false) -> String {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.hasPrefix("{") || trimmed.hasPrefix("[") else { return "不是合法的 JSON 对象或数组" }
-        guard let data = trimmed.data(using: .utf8) else { return "JSON 解析失败：编码错误" }
+        guard trimmed.hasPrefix("{") || trimmed.hasPrefix("[") else { return L.t("不是合法的 JSON 对象或数组") }
+        guard let data = trimmed.data(using: .utf8) else { return L.t("JSON 解析失败：编码错误") }
         do {
             let object = try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])
             var options: JSONSerialization.WritingOptions = [.sortedKeys, .withoutEscapingSlashes]
             if !compact { options.insert(.prettyPrinted) }
             if compact { options.remove(.prettyPrinted) }
             let out = try JSONSerialization.data(withJSONObject: object, options: options)
-            return String(data: out, encoding: .utf8) ?? "JSON 解析失败"
+            return String(data: out, encoding: .utf8) ?? L.t("JSON 解析失败")
         } catch {
-            return "JSON 解析失败：\(error.localizedDescription)"
+            return L.f("JSON 解析失败：%s", error.localizedDescription)
         }
     }
 
@@ -138,17 +138,17 @@ enum TextTools {
 
     static func timestampToDate(_ value: String, millis: Bool) -> String {
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let number = Double(trimmed) else { return "请输入数字时间戳" }
+        guard let number = Double(trimmed) else { return L.t("请输入数字时间戳") }
         let seconds = millis ? number / 1000 : number
-        guard seconds > -62_135_596_800, seconds < 253_402_300_799 else { return "时间戳超出范围" }
+        guard seconds > -62_135_596_800, seconds < 253_402_300_799 else { return L.t("时间戳超出范围") }
         return dateFormatter().string(from: Date(timeIntervalSince1970: seconds))
     }
 
     static func dateToTimestamp(_ text: String) -> String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let date = dateFormatter().date(from: trimmed) else { return "日期格式：yyyy-MM-dd HH:mm:ss" }
+        guard let date = dateFormatter().date(from: trimmed) else { return L.t("日期格式：yyyy-MM-dd HH:mm:ss") }
         let ms = Int64(date.timeIntervalSince1970 * 1000)
-        return "\(ms) (毫秒) / \(ms / 1000) (秒)"
+        return L.f("%d (毫秒) / %d (秒)", ms, ms / 1000)
     }
 
     static func nowTimestamp(millis: Bool) -> String {
@@ -168,7 +168,7 @@ enum TextTools {
         if lower { pool += "abcdefghijkmnopqrstuvwxyz" }
         if digits { pool += "23456789" }
         if symbols { pool += "!@#$%^&*-_+=?" }
-        guard !pool.isEmpty else { return "请至少选择一种字符类型" }
+        guard !pool.isEmpty else { return L.t("请至少选择一种字符类型") }
         let chars = Array(pool)
         let count = min(max(length, 4), 128)
         return (0..<count).map { _ in String(chars[Int.random(in: 0..<chars.count)]) }.joined()
@@ -177,13 +177,13 @@ enum TextTools {
     // MARK: - 我活了多久
 
     static func livedDays(birthday: Date, now: Date = Date()) -> String {
-        if birthday > now { return "出生日期不能晚于当前时间" }
+        if birthday > now { return L.t("出生日期不能晚于当前时间") }
         let diff = Int64(now.timeIntervalSince(birthday))
         let days = diff / 86_400
         let years = days / 365
         let months = Int(Double(days) / 30.4375)
         let hours = (diff / 3_600) % 24
-        return "已存活 \(days) 天 · 约 \(years) 年 \(months % 12) 个月 · 当天第 \(hours) 小时，共约 \(diff) 秒"
+        return L.f("已存活 %d 天 · 约 %d 年 %d 个月 · 当天第 %d 小时，共约 %d 秒", days, years, months % 12, hours, diff)
     }
 
     // MARK: - 字节格式化
@@ -207,17 +207,17 @@ enum Calculator {
             let parser = ExpressionParser(Array(cleaned))
             let result = try parser.parseExpression()
             guard parser.isAtEnd else {
-                throw ParserError(message: "存在多余字符 '\(parser.restDescription)'")
+                throw ParserError(message: L.f("存在多余字符 '%s'", parser.restDescription))
             }
-            if result.isNaN || result.isInfinite || abs(result) > 1e15 { return "结果超出范围" }
+            if result.isNaN || result.isInfinite || abs(result) > 1e15 { return L.t("结果超出范围") }
             if result == result.rounded(), abs(result) < 9e15 {
                 return String(Int64(result))
             }
             return String(format: "%.10g", result)
         } catch let error as ParserError {
-            return "表达式错误：\(error.message)"
+            return L.f("表达式错误：%s", error.message)
         } catch {
-            return "表达式错误：\(error.localizedDescription)"
+            return L.f("表达式错误：%s", error.localizedDescription)
         }
     }
 
@@ -271,18 +271,18 @@ final class ExpressionParser {
     }
 
     private func parseUnary() throws -> Double {
-        guard let c = peek() else { throw Calculator.ParserError(message: "缺少操作数") }
+        guard let c = peek() else { throw Calculator.ParserError(message: L.t("缺少操作数")) }
         if c == "+" { pos += 1; return try parseUnary() }
         if c == "-" { pos += 1; return -(try parseUnary()) }
         return try parsePrimary()
     }
 
     private func parsePrimary() throws -> Double {
-        guard let c = peek() else { throw Calculator.ParserError(message: "表达式不完整") }
+        guard let c = peek() else { throw Calculator.ParserError(message: L.t("表达式不完整")) }
         if c == "(" {
             pos += 1
             let value = try parseExpression()
-            guard peek() == ")" else { throw Calculator.ParserError(message: "括号不匹配") }
+            guard peek() == ")" else { throw Calculator.ParserError(message: L.t("括号不匹配")) }
             pos += 1
             return value
         }
@@ -293,10 +293,10 @@ final class ExpressionParser {
             if name == "pi" { return Double.pi }
             if name == "e" { return 2.718281828459045 }
             if name == "ans" { return 0 }
-            guard peek() == "(" else { throw Calculator.ParserError(message: "未知标识 \(name)") }
+            guard peek() == "(" else { throw Calculator.ParserError(message: L.f("未知标识 %s", name)) }
             pos += 1
             let arg = try parseExpression()
-            guard peek() == ")" else { throw Calculator.ParserError(message: "函数括号不匹配") }
+            guard peek() == ")" else { throw Calculator.ParserError(message: L.t("函数括号不匹配")) }
             pos += 1
             switch name {
             case "sqrt": return sqrt(arg)
@@ -307,14 +307,14 @@ final class ExpressionParser {
             case "log": return log10(arg)
             case "abs": return abs(arg)
             case "exp": return exp(arg)
-            default: throw Calculator.ParserError(message: "未知函数 \(name)")
+            default: throw Calculator.ParserError(message: L.f("未知函数 %s", name))
             }
         }
         let start = pos
         while let ch = peek(), ch.isNumber || ch == "." { pos += 1 }
-        if pos == start { throw Calculator.ParserError(message: "非法字符 '\(c)'") }
+        if pos == start { throw Calculator.ParserError(message: L.f("非法字符 '%s'", String(c))) }
         guard let value = Double(String(chars[start..<pos])) else {
-            throw Calculator.ParserError(message: "数字格式错误")
+            throw Calculator.ParserError(message: L.t("数字格式错误"))
         }
         return value
     }
@@ -334,27 +334,27 @@ struct UnitCategory: Identifiable, Hashable {
     var id: String { name }
 
     static let all: [UnitCategory] = [
-        UnitCategory(name: "长度", units: [
-            UnitDef(name: "米", factor: 1),
-            UnitDef(name: "千米", factor: 1000),
-            UnitDef(name: "厘米", factor: 0.01),
-            UnitDef(name: "毫米", factor: 0.001),
-            UnitDef(name: "英里", factor: 1609.344),
-            UnitDef(name: "英尺", factor: 0.3048),
-            UnitDef(name: "英寸", factor: 0.0254),
-            UnitDef(name: "市里", factor: 500)
+        UnitCategory(name: L.t("长度"), units: [
+            UnitDef(name: L.t("米"), factor: 1),
+            UnitDef(name: L.t("千米"), factor: 1000),
+            UnitDef(name: L.t("厘米"), factor: 0.01),
+            UnitDef(name: L.t("毫米"), factor: 0.001),
+            UnitDef(name: L.t("英里"), factor: 1609.344),
+            UnitDef(name: L.t("英尺"), factor: 0.3048),
+            UnitDef(name: L.t("英寸"), factor: 0.0254),
+            UnitDef(name: L.t("市里"), factor: 500)
         ]),
-        UnitCategory(name: "质量", units: [
-            UnitDef(name: "千克", factor: 1),
-            UnitDef(name: "克", factor: 0.001),
-            UnitDef(name: "毫克", factor: 0.000001),
-            UnitDef(name: "吨", factor: 1000),
-            UnitDef(name: "斤", factor: 0.5),
-            UnitDef(name: "两", factor: 0.05),
-            UnitDef(name: "磅", factor: 0.45359237),
-            UnitDef(name: "盎司", factor: 0.028349523)
+        UnitCategory(name: L.t("质量"), units: [
+            UnitDef(name: L.t("千克"), factor: 1),
+            UnitDef(name: L.t("克"), factor: 0.001),
+            UnitDef(name: L.t("毫克"), factor: 0.000001),
+            UnitDef(name: L.t("吨"), factor: 1000),
+            UnitDef(name: L.t("斤"), factor: 0.5),
+            UnitDef(name: L.t("两"), factor: 0.05),
+            UnitDef(name: L.t("磅"), factor: 0.45359237),
+            UnitDef(name: L.t("盎司"), factor: 0.028349523)
         ]),
-        UnitCategory(name: "数据", units: [
+        UnitCategory(name: L.t("数据"), units: [
             UnitDef(name: "B", factor: 1),
             UnitDef(name: "KB", factor: 1024),
             UnitDef(name: "MB", factor: 1_048_576),
@@ -363,19 +363,19 @@ struct UnitCategory: Identifiable, Hashable {
             UnitDef(name: "KiB", factor: 1024),
             UnitDef(name: "MiB", factor: 1_048_576)
         ]),
-        UnitCategory(name: "面积", units: [
-            UnitDef(name: "平方米", factor: 1),
-            UnitDef(name: "平方千米", factor: 1_000_000),
-            UnitDef(name: "公顷", factor: 10_000),
-            UnitDef(name: "亩", factor: 666.6666667),
-            UnitDef(name: "平方英尺", factor: 0.09290304)
+        UnitCategory(name: L.t("面积"), units: [
+            UnitDef(name: L.t("平方米"), factor: 1),
+            UnitDef(name: L.t("平方千米"), factor: 1_000_000),
+            UnitDef(name: L.t("公顷"), factor: 10_000),
+            UnitDef(name: L.t("亩"), factor: 666.6666667),
+            UnitDef(name: L.t("平方英尺"), factor: 0.09290304)
         ]),
-        UnitCategory(name: "时间", units: [
-            UnitDef(name: "秒", factor: 1),
-            UnitDef(name: "分钟", factor: 60),
-            UnitDef(name: "小时", factor: 3600),
-            UnitDef(name: "天", factor: 86400),
-            UnitDef(name: "周", factor: 604800)
+        UnitCategory(name: L.t("时间"), units: [
+            UnitDef(name: L.t("秒"), factor: 1),
+            UnitDef(name: L.t("分钟"), factor: 60),
+            UnitDef(name: L.t("小时"), factor: 3600),
+            UnitDef(name: L.t("天"), factor: 86400),
+            UnitDef(name: L.t("周"), factor: 604800)
         ])
     ]
 }

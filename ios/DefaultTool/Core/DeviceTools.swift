@@ -72,41 +72,41 @@ enum DeviceTools {
         device.isBatteryMonitoringEnabled = true
         let batteryLevel = device.batteryLevel
         let batteryText: String = batteryLevel < 0
-            ? "未知"
+            ? L.t("未知")
             : "\(Int(batteryLevel * 100))%（\(batteryStateText(device.batteryState))）"
 
         var rows: [InfoRow] = [
-            InfoRow(label: "设备名称", value: device.name),
-            InfoRow(label: "设备型号", value: marketingName(identifier)),
-            InfoRow(label: "型号标识", value: identifier),
-            InfoRow(label: "系统版本", value: "\(device.systemName) \(device.systemVersion)"),
-            InfoRow(label: "设备类型", value: device.model),
-            InfoRow(label: "CPU 核心数", value: "\(process.processorCount)"),
-            InfoRow(label: "物理内存", value: TextTools.formatBytes(Int64(process.physicalMemory))),
-            InfoRow(label: "运行时间", value: formatUptime(process.systemUptime)),
-            InfoRow(label: "屏幕像素尺寸", value: "\(Int(screen.bounds.width * screen.scale)) × \(Int(screen.bounds.height * screen.scale)) px"),
-            InfoRow(label: "屏幕逻辑尺寸", value: "\(Int(screen.bounds.width)) × \(Int(screen.bounds.height)) pt（@\(Int(screen.scale))x）"),
-            InfoRow(label: "电池电量", value: batteryText),
-            InfoRow(label: "低电量模式", value: process.isLowPowerModeEnabled ? "已开启" : "未开启"),
-            InfoRow(label: "系统语言", value: Locale.current.identifier),
-            InfoRow(label: "时区", value: TimeZone.current.identifier),
-            InfoRow(label: "处理器架构", value: cpuArchitecture()),
-            InfoRow(label: "应用版本", value: "\(version) (\(build))")
+            InfoRow(label: L.t("设备名称"), value: device.name),
+            InfoRow(label: L.t("设备型号"), value: marketingName(identifier)),
+            InfoRow(label: L.t("型号标识"), value: identifier),
+            InfoRow(label: L.t("系统版本"), value: "\(device.systemName) \(device.systemVersion)"),
+            InfoRow(label: L.t("设备类型"), value: device.model),
+            InfoRow(label: L.t("CPU 核心数"), value: "\(process.processorCount)"),
+            InfoRow(label: L.t("物理内存"), value: TextTools.formatBytes(Int64(process.physicalMemory))),
+            InfoRow(label: L.t("运行时间"), value: formatUptime(process.systemUptime)),
+            InfoRow(label: L.t("屏幕像素尺寸"), value: "\(Int(screen.bounds.width * screen.scale)) × \(Int(screen.bounds.height * screen.scale)) px"),
+            InfoRow(label: L.t("屏幕逻辑尺寸"), value: "\(Int(screen.bounds.width)) × \(Int(screen.bounds.height)) pt（@\(Int(screen.scale))x）"),
+            InfoRow(label: L.t("电池电量"), value: batteryText),
+            InfoRow(label: L.t("低电量模式"), value: process.isLowPowerModeEnabled ? L.t("已开启") : L.t("未开启")),
+            InfoRow(label: L.t("系统语言"), value: Locale.current.identifier),
+            InfoRow(label: L.t("时区"), value: TimeZone.current.identifier),
+            InfoRow(label: L.t("处理器架构"), value: cpuArchitecture()),
+            InfoRow(label: L.t("应用版本"), value: "\(version) (\(build))")
         ]
 
         if let storage = storageInfo() {
-            rows.append(InfoRow(label: "存储总容量", value: TextTools.formatBytes(storage.total)))
-            rows.append(InfoRow(label: "存储可用空间", value: TextTools.formatBytes(storage.available)))
+            rows.append(InfoRow(label: L.t("存储总容量"), value: TextTools.formatBytes(storage.total)))
+            rows.append(InfoRow(label: L.t("存储可用空间"), value: TextTools.formatBytes(storage.available)))
         }
         return rows
     }
 
     private static func batteryStateText(_ state: UIDevice.BatteryState) -> String {
         switch state {
-        case .charging: return "充电中"
-        case .full: return "已充满"
-        case .unplugged: return "使用中"
-        default: return "未知"
+        case .charging: return L.t("充电中")
+        case .full: return L.t("已充满")
+        case .unplugged: return L.t("使用中")
+        default: return L.t("未知")
         }
     }
 
@@ -116,7 +116,7 @@ enum DeviceTools {
         #elseif arch(x86_64)
         return "x86_64"
         #else
-        return "未知"
+        return L.t("未知")
         #endif
     }
 
@@ -125,7 +125,7 @@ enum DeviceTools {
         let days = total / 86400
         let hours = (total % 86400) / 3600
         let minutes = (total % 3600) / 60
-        return "\(days) 天 \(hours) 小时 \(minutes) 分钟"
+        return L.f("%d 天 %d 小时 %d 分钟", days, hours, minutes)
     }
 
     static func storageInfo() -> (total: Int64, available: Int64)? {
@@ -141,16 +141,16 @@ enum DeviceTools {
 
     static var shortcuts: [SettingShortcut] {
         [
-            SettingShortcut(title: "本应用设置", summary: "通知、蜂窝网络、定位等权限", icon: "gearshape", url: UIApplication.openSettingsURLString),
-            SettingShortcut(title: "通知设置", summary: "管理 DefaultTool 的通知", icon: "bell", url: UIApplication.openNotificationSettingsURLString),
-            SettingShortcut(title: "无线局域网", summary: "打开系统 WLAN 设置", icon: "wifi", url: "App-Prefs:root=WIFI"),
-            SettingShortcut(title: "蓝牙", summary: "打开系统蓝牙设置", icon: "dot.radiowaves.left.and.right", url: "App-Prefs:root=Bluetooth"),
-            SettingShortcut(title: "蜂窝网络", summary: "移动数据与 SIM 卡", icon: "antenna.radiowaves.left.and.right", url: "App-Prefs:root=MOBILE_DATA_SETTINGS_ID"),
-            SettingShortcut(title: "通用", summary: "关于本机、软件更新", icon: "gearshape.2", url: "App-Prefs:root=General"),
-            SettingShortcut(title: "显示与亮度", summary: "亮度、外观与自动锁定", icon: "sun.max", url: "App-Prefs:root=DISPLAY"),
-            SettingShortcut(title: "声音与触感", summary: "铃声、音量与振动", icon: "speaker.wave.2", url: "App-Prefs:root=Sounds"),
-            SettingShortcut(title: "电池", summary: "电池健康与低电量模式", icon: "battery.75", url: "App-Prefs:root=BATTERY_USAGE"),
-            SettingShortcut(title: "隐私与安全性", summary: "权限与追踪", icon: "hand.raised", url: "App-Prefs:root=Privacy")
+            SettingShortcut(title: L.t("本应用设置"), summary: L.t("通知、蜂窝网络、定位等权限"), icon: "gearshape", url: UIApplication.openSettingsURLString),
+            SettingShortcut(title: L.t("通知设置"), summary: L.t("管理 DefaultTool 的通知"), icon: "bell", url: UIApplication.openNotificationSettingsURLString),
+            SettingShortcut(title: L.t("无线局域网"), summary: L.t("打开系统 WLAN 设置"), icon: "wifi", url: "App-Prefs:root=WIFI"),
+            SettingShortcut(title: L.t("蓝牙"), summary: L.t("打开系统蓝牙设置"), icon: "dot.radiowaves.left.and.right", url: "App-Prefs:root=Bluetooth"),
+            SettingShortcut(title: L.t("蜂窝网络"), summary: L.t("移动数据与 SIM 卡"), icon: "antenna.radiowaves.left.and.right", url: "App-Prefs:root=MOBILE_DATA_SETTINGS_ID"),
+            SettingShortcut(title: L.t("通用"), summary: L.t("关于本机、软件更新"), icon: "gearshape.2", url: "App-Prefs:root=General"),
+            SettingShortcut(title: L.t("显示与亮度"), summary: L.t("亮度、外观与自动锁定"), icon: "sun.max", url: "App-Prefs:root=DISPLAY"),
+            SettingShortcut(title: L.t("声音与触感"), summary: L.t("铃声、音量与振动"), icon: "speaker.wave.2", url: "App-Prefs:root=Sounds"),
+            SettingShortcut(title: L.t("电池"), summary: L.t("电池健康与低电量模式"), icon: "battery.75", url: "App-Prefs:root=BATTERY_USAGE"),
+            SettingShortcut(title: L.t("隐私与安全性"), summary: L.t("权限与追踪"), icon: "hand.raised", url: "App-Prefs:root=Privacy")
         ]
     }
 

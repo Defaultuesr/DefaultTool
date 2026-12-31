@@ -18,6 +18,8 @@ struct ToolDetailView: View {
             case .uuid: UUIDView()
             case .unit: UnitView()
             case .life: LifeView()
+            case .radix: RadixView()
+            case .bmi: BmiView()
             case .qr: QRCodeView()
             case .compress: CompressView()
             case .grid: GridSliceView()

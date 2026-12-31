@@ -6,7 +6,7 @@ enum ImageTools {
 
     static var outputDirectory: URL {
         let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("DefaultTool输出", isDirectory: true)
+        let dir = base.appendingPathComponent(L.t("DefaultTool输出"), isDirectory: true)
         if !FileManager.default.fileExists(atPath: dir.path) {
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         }

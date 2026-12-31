@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,7 +48,7 @@ import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.ThemeController
 
-val MAIN_TABS = listOf("首页", "工具", "设备", "文件", "设置")
+val MAIN_TABS = listOf(Loc.t("首页"), Loc.t("工具"), Loc.t("设备"), Loc.t("文件"), Loc.t("设置"))
 
 @Composable
 fun DefaultToolTheme(
@@ -80,18 +82,18 @@ fun DefaultToolApp(store: ToolStore, onFinish: () -> Unit) {
     val showMessage: (String) -> Unit = { msg -> scope.launch { snackbar.showSnackbar(msg) } }
     val glass = store.glassEnabled
 
-    val titles = if (showGallery) listOf("MIUIX 组件展厅") else MAIN_TABS
+    val titles = if (showGallery) listOf(Loc.t("MIUIX 组件展厅")) else MAIN_TABS
     val currentTitle = titles.getOrNull(tab) ?: "DefaultTool"
 
     val moreEntries = listOf(
         DropdownEntry(
             listOf(
-                DropdownItem(text = "MIUIX 组件展厅", onClick = { showGallery = true; showMessage("已打开组件展厅") }),
-                DropdownItem(text = "文本与计算工具", onClick = { showGallery = false; tab = 1; toolsSubTab = 0 }),
-                DropdownItem(text = "图像与二维码", onClick = { showGallery = false; tab = 1; toolsSubTab = 1 }),
-                DropdownItem(text = "网络诊断", onClick = { showGallery = false; tab = 1; toolsSubTab = 2 }),
-                DropdownItem(text = "便签与剪贴板", onClick = { showGallery = false; tab = 1; toolsSubTab = 3 }),
-                DropdownItem(text = "退出", onClick = onFinish)
+                DropdownItem(text = Loc.t("MIUIX 组件展厅"), onClick = { showGallery = true; showMessage(Loc.t("已打开组件展厅")) }),
+                DropdownItem(text = Loc.t("文本与计算工具"), onClick = { showGallery = false; tab = 1; toolsSubTab = 0 }),
+                DropdownItem(text = Loc.t("图像与二维码"), onClick = { showGallery = false; tab = 1; toolsSubTab = 1 }),
+                DropdownItem(text = Loc.t("网络诊断"), onClick = { showGallery = false; tab = 1; toolsSubTab = 2 }),
+                DropdownItem(text = Loc.t("便签与剪贴板"), onClick = { showGallery = false; tab = 1; toolsSubTab = 3 }),
+                DropdownItem(text = Loc.t("退出"), onClick = onFinish)
             )
         )
     )
@@ -102,17 +104,17 @@ fun DefaultToolApp(store: ToolStore, onFinish: () -> Unit) {
                 if (glass) {
                     GlassTopAppBar(
                         title = currentTitle,
-                        subtitle = "DefaultTool · HyperOS 风格全能工具箱",
+                        subtitle = Loc.t("DefaultTool · HyperOS 风格全能工具箱"),
                         isContentScrolled = false,
                         backdrop = backdrop,
                         navigationIcon = {
                             GlassIconButton(onClick = { showGallery = !showGallery }, backdrop = backdrop) {
-                                Icon(AppIcons.Gallery, contentDescription = "组件展厅")
+                                Icon(AppIcons.Gallery, contentDescription = Loc.t("组件展厅"))
                             }
                         },
                         actions = {
                             GlassIconButton(onClick = { showMessage("DefaultTool v1.0.0") }, backdrop = backdrop) {
-                                Icon(AppIcons.Info, contentDescription = "关于")
+                                Icon(AppIcons.Info, contentDescription = Loc.t("关于"))
                             }
                         }
                     )
@@ -121,12 +123,12 @@ fun DefaultToolApp(store: ToolStore, onFinish: () -> Unit) {
                         title = currentTitle,
                         navigationIcon = {
                             IconButton(onClick = { showGallery = !showGallery }) {
-                                Icon(AppIcons.Gallery, contentDescription = "组件展厅")
+                                Icon(AppIcons.Gallery, contentDescription = Loc.t("组件展厅"))
                             }
                         },
                         actions = {
                             OverlayIconDropdownMenu(entry = moreEntries.first()) {
-                                Icon(AppIcons.More, contentDescription = "更多功能")
+                                Icon(AppIcons.More, contentDescription = Loc.t("更多功能"))
                             }
                         }
                     )
@@ -136,11 +138,11 @@ fun DefaultToolApp(store: ToolStore, onFinish: () -> Unit) {
                 if (glass) {
                     GlassNavigationBar(
                         items = listOf(
-                            GlassNavigationItem(AppIcons.Home, "首页"),
-                            GlassNavigationItem(AppIcons.Tools, "工具"),
-                            GlassNavigationItem(AppIcons.Device, "设备"),
-                            GlassNavigationItem(AppIcons.Files, "文件"),
-                            GlassNavigationItem(AppIcons.Settings, "设置")
+                            GlassNavigationItem(AppIcons.Home, Loc.t("首页")),
+                            GlassNavigationItem(AppIcons.Tools, Loc.t("工具")),
+                            GlassNavigationItem(AppIcons.Device, Loc.t("设备")),
+                            GlassNavigationItem(AppIcons.Files, Loc.t("文件")),
+                            GlassNavigationItem(AppIcons.Settings, Loc.t("设置"))
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it; showGallery = false },
@@ -165,14 +167,14 @@ fun DefaultToolApp(store: ToolStore, onFinish: () -> Unit) {
                 if (!showGallery && tab == 0) {
                     if (glass) {
                         GlassFloatingActionButton(
-                            onClick = { showGallery = true; showMessage("浏览全部 MIUIX 组件") },
+                            onClick = { showGallery = true; showMessage(Loc.t("浏览全部 MIUIX 组件")) },
                             backdrop = backdrop
                         ) {
-                            Icon(AppIcons.Gallery, contentDescription = "组件展厅", tint = MiuixTheme.colorScheme.onPrimary)
+                            Icon(AppIcons.Gallery, contentDescription = Loc.t("组件展厅"), tint = MiuixTheme.colorScheme.onPrimary)
                         }
                     } else {
-                        FloatingActionButton(onClick = { showGallery = true; showMessage("浏览全部 MIUIX 组件") }) {
-                            Icon(AppIcons.Gallery, contentDescription = "组件展厅")
+                        FloatingActionButton(onClick = { showGallery = true; showMessage(Loc.t("浏览全部 MIUIX 组件")) }) {
+                            Icon(AppIcons.Gallery, contentDescription = Loc.t("组件展厅"))
                         }
                     }
                 }

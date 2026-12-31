@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.data
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -28,15 +30,15 @@ object FileTools {
             }
         }
         md.digest().joinToString("") { "%02x".format(it) }
-    }.getOrElse { "计算失败：${it.message}" }
+    }.getOrElse { Loc.f("计算失败：%s", it.message ?: "") }
 
     fun fileInfo(file: File): List<InfoRow> = listOf(
-        InfoRow("名称", file.name),
-        InfoRow("路径", file.absolutePath),
-        InfoRow("大小", TextTools.formatBytes(file.length())),
-        InfoRow("类型", if (file.isDirectory) "文件夹" else file.extension.ifBlank { "无扩展名" }),
-        InfoRow("最后修改", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(file.lastModified()))),
-        InfoRow("可读 / 可写", "${file.canRead()} / ${file.canWrite()}")
+        InfoRow(Loc.t("名称"), file.name),
+        InfoRow(Loc.t("路径"), file.absolutePath),
+        InfoRow(Loc.t("大小"), TextTools.formatBytes(file.length())),
+        InfoRow(Loc.t("类型"), if (file.isDirectory) Loc.t("文件夹") else file.extension.ifBlank { Loc.t("无扩展名") }),
+        InfoRow(Loc.t("最后修改"), SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(file.lastModified()))),
+        InfoRow(Loc.t("可读 / 可写"), "${file.canRead()} / ${file.canWrite()}")
     ) + if (file.isFile && file.length() <= 256L * 1024 * 1024) listOf(
         InfoRow("MD5", hash(file, "MD5")),
         InfoRow("SHA-256", hash(file, "SHA-256"))
@@ -121,7 +123,7 @@ object FileTools {
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        runCatching { context.startActivity(Intent.createChooser(intent, "分享文件")) }
+        runCatching { context.startActivity(Intent.createChooser(intent, Loc.t("分享文件"))) }
     }
 
     fun shareText(context: Context, text: String) {
@@ -129,6 +131,6 @@ object FileTools {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        runCatching { context.startActivity(Intent.createChooser(intent, "分享文本")) }
+        runCatching { context.startActivity(Intent.createChooser(intent, Loc.t("分享文本"))) }
     }
 }

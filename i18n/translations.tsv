@@ -1,0 +1,748 @@
+key	en	ja	ko
+%@:%ld 可达 · 最小 %.1f ms / 平均 %.1f ms / 最大 %.1f ms	%@:%ld reachable · min %.1f ms / avg %.1f ms / max %.1f ms	%@:%ld 到達可能 · 最小 %.1f ms / 平均 %.1f ms / 最大 %.1f ms	%@:%ld 연결 가능 · 최소 %.1f ms / 평균 %.1f ms / 최대 %.1f ms
+%d (毫秒) / %d (秒)	%d (ms) / %d (s)	%d (ミリ秒) / %d (秒)	%d (밀리초) / %d (초)
+%d 个	%d items	%d 個	%d개
+%d 个离线工具 · 数据仅保存在本机	%d offline tools · data stays on this device	%d 個のオフラインツール · データは端末内のみに保存	오프라인 도구 %d개 · 데이터는 기기에만 저장
+%d 个项目	%d items	%d 個の項目	%d개 항목
+%d 个（%s）	%d (%s)	%d 個（%s）	%d개 (%s)
+%d 天 %d 小时 %d 分	%dd %dh %dm	%d 日 %d 時間 %d 分	%d일 %d시간 %d분
+%d 天 %d 小时 %d 分钟	%dd %dh %dm	%d 日 %d 時間 %d 分	%d일 %d시간 %d분
+%d 条	%d	%d 件	%d개
+%s · %s\n%s	%s · %s\n%s	%s · %s\n%s	%s · %s\n%s
+%s · 可用 %s	%s · %s free	%s · 空き %s	%s · 사용 가능 %s
+%s 解析结果：\n	Resolution for %s:\n	%s の解析結果：\n	%s 분석 결과:\n
+%s，欢迎使用 DefaultTool	%s, welcome to DefaultTool	%s、DefaultTool へようこそ	%s, DefaultTool에 오신 것을 환영합니다
+AES 加密	AES Encrypt	AES 暗号化	AES 암호화
+AES 加密失败：%s	AES encryption failed: %s	AES 暗号化に失敗：%s	AES 암호화 실패: %s
+AES 加密失败：密钥不能为空	AES encryption failed: key cannot be empty	AES 暗号化に失敗：鍵を空にできません	AES 암호화 실패: 키는 비어 있을 수 없습니다
+AES 加密失败：错误码 %d	AES encryption failed: error code %d	AES 暗号化に失敗：エラーコード %d	AES 암호화 실패: 오류 코드 %d
+AES 加解密	AES Encrypt / Decrypt	AES 暗号化・復号	AES 암호화/복호화
+AES 密钥	AES key	AES 鍵	AES 키
+AES 解密	AES Decrypt	AES 復号	AES 복호화
+AES 解密失败：%s	AES decryption failed: %s	AES 復号に失敗：%s	AES 복호화 실패: %s
+AES 解密失败：Base64 数据无效	AES decryption failed: invalid Base64 data	AES 復号に失敗：Base64 データが無効です	AES 복호화 실패: Base64 데이터가 올바르지 않습니다
+AES 解密失败：密文格式应为 <IV>:<密文>	AES decryption failed: ciphertext must be <IV>:<ciphertext>	AES 復号に失敗：暗号文の形式は <IV>:<暗号文> である必要があります	AES 복호화 실패: 암호문 형식은 <IV>:<암호문>이어야 합니다
+AES 解密失败：密钥错误或数据已损坏	AES decryption failed: wrong key or corrupted data	AES 復号に失敗：鍵が正しくないか、データが破損しています	AES 복호화 실패: 키가 잘못되었거나 데이터가 손상되었습니다
+AES 解密失败：明文不是有效的 UTF-8 文本	AES decryption failed: plaintext is not valid UTF-8	AES 復号に失敗：平文が有効な UTF-8 テキストではありません	AES 복호화 실패: 평문이 올바른 UTF-8 텍스트가 아닙니다
+AES-128-CBC 加解密	AES-128-CBC Encrypt / Decrypt	AES-128-CBC 暗号化・復号	AES-128-CBC 암호화/복호화
+Android 版本	Android version	Android バージョン	Android 버전
+Base64 / URL 编解码	Base64 / URL Codec	Base64 / URL エンコード・デコード	Base64 / URL 인코딩·디코딩
+Base64 编码	Base64 Encode	Base64 エンコード	Base64 인코딩
+Base64 编解码	Base64 Codec	Base64 エンコード・デコード	Base64 인코딩/디코딩
+Base64 解码	Base64 Decode	Base64 デコード	Base64 디코딩
+Base64 解码失败：%s	Base64 decoding failed: %s	Base64 デコードに失敗：%s	Base64 디코딩 실패: %s
+Base64 解码失败：不是有效的 UTF-8 文本	Base64 decoding failed: not valid UTF-8 text	Base64 デコードに失敗：有効な UTF-8 テキストではありません	Base64 디코딩 실패: 올바른 UTF-8 텍스트가 아닙니다
+Base64 解码失败：格式不正确	Base64 decoding failed: invalid format	Base64 デコードに失敗：形式が正しくありません	Base64 디코딩 실패: 형식이 올바르지 않습니다
+CPU 架构	CPU architecture	CPU アーキテクチャ	CPU 아키텍처
+CPU 核心数	CPU cores	CPU コア数	CPU 코어 수
+DNS 解析	DNS Lookup	DNS ルックアップ	DNS 조회
+DefaultTool · HyperOS 工具箱	DefaultTool · HyperOS Toolbox	DefaultTool · HyperOS ツールボックス	DefaultTool · HyperOS 도구함
+DefaultTool · HyperOS 风格全能工具箱	DefaultTool · HyperOS-style All-in-One Toolbox	DefaultTool · HyperOS 風のオールインワンツールボックス	DefaultTool · HyperOS 스타일 올인원 도구함
+DefaultTool输出	DefaultTool Output	DefaultTool 出力	DefaultTool 출력
+GitHub 开源仓库	GitHub Repository	GitHub リポジトリ	GitHub 저장소
+GlassSearchOverlay 渐进模糊全屏搜索	GlassSearchOverlay progressive blur full-screen search	GlassSearchOverlay 段階的ぼかし全画面検索	GlassSearchOverlay 점진적 블러 전체 화면 검색
+HEX · RGB · HSL · 色卡	HEX · RGB · HSL · Swatches	HEX · RGB · HSL · カラーパレット	HEX · RGB · HSL · 색상 카드
+IP 地址	IP address	IP アドレス	IP 주소
+JPEG 质量	JPEG quality	JPEG 品質	JPEG 품질
+JSON 文本	JSON text	JSON テキスト	JSON 텍스트
+JSON 格式化	JSON Format	JSON 整形	JSON 포맷
+JSON 格式化 / 压缩	JSON Format / Minify	JSON 整形 / 圧縮	JSON 포맷 / 압축
+JSON 解析失败	JSON parse failed	JSON の解析に失敗	JSON 구문 분석 실패
+JSON 解析失败：%s	JSON parse failed: %s	JSON の解析に失敗：%s	JSON 구문 분석 실패: %s
+JSON 解析失败：编码错误	JSON parse failed: encoding error	JSON の解析に失敗：エンコードエラー	JSON 구문 분석 실패: 인코딩 오류
+MD3 主色提取	MD3 Color Extraction	MD3 メインカラー抽出	MD3 기본 색상 추출
+MIUIX 组件展厅	MIUIX Component Gallery	MIUIX コンポーネントギャラリー	MIUIX 컴포넌트 갤러리
+Monet 动态取色	Monet Dynamic Color	Monet ダイナミックカラー	Monet 동적 색상
+Ping / DNS / 端口探测	Ping / DNS / Port Probe	Ping / DNS / ポート調査	Ping / DNS / 포트 탐색
+Ping · DNS · 端口 · 公网 IP	Ping · DNS · Ports · Public IP	Ping · DNS · ポート · 公開 IP	Ping · DNS · 포트 · 공용 IP
+Ping 不可用：%s	Ping unavailable: %s	Ping を利用できません：%s	Ping을 사용할 수 없음: %s
+TCP 建连耗时测试	TCP Connection Latency Test	TCP 接続時間テスト	TCP 연결 지연 테스트
+URL 编码	URL Encode	URL エンコード	URL 인코딩
+URL 编解码	URL Codec	URL エンコード・デコード	URL 인코딩/디코딩
+URL 解码	URL Decode	URL デコード	URL 디코딩
+URL 解码失败：%s	URL decoding failed: %s	URL デコードに失敗：%s	URL 디코딩 실패: %s
+URL 解码失败：格式不正确	URL decoding failed: invalid format	URL デコードに失敗：形式が正しくありません	URL 디코딩 실패: 형식이 올바르지 않습니다
+USB 调试、动画缩放等	USB debugging, animation scale, etc.	USB デバッグ、アニメーションスケールなど	USB 디버깅, 애니메이션 배율 등
+UUID 生成	UUID Generator	UUID 生成	UUID 생성
+WLAN 设置	WLAN Settings	WLAN 設定	WLAN 설정
+iOS 不允许发送 ICMP 报文，这里通过 TCP 建连耗时衡量到目标主机的网络延迟。	iOS does not allow ICMP packets, so TCP connection time is used here to measure network latency to the target host.	iOS では ICMP パケットを送信できないため、ここでは TCP 接続の所要時間で対象ホストまでの遅延を測定します。	iOS는 ICMP 패킷을 보낼 수 없어 TCP 연결 시간으로 대상 호스트까지의 지연을 측정합니다.
+iOS 版与 Android 版共享同一套离线工具能力：Android 端使用 MIUIX Compose 全组件构建，iOS 端基于 SwiftUI 复刻相同功能。所有计算、解析与哈希均在设备本地完成，不收集任何隐私数据。	The iOS and Android versions share the same offline toolkit: Android is built with the full MIUIX Compose component set, while iOS recreates the same features in SwiftUI. All calculations, parsing and hashing happen locally on device; no private data is collected.	iOS 版と Android 版は同じオフラインツール機能を共有しています。Android 版は MIUIX Compose の全コンポーネントで構築し、iOS 版は SwiftUI で同じ機能を再現しています。計算・解析・ハッシュはすべて端末内で完結し、プライバシーデータは一切収集しません。	iOS와 Android 버전은 동일한 오프라인 도구 기능을 공유합니다. Android는 MIUIX Compose 전체 컴포넌트로, iOS는 SwiftUI로 같은 기능을 구현했습니다. 모든 계산, 파싱, 해시는 기기 내에서 처리되며 개인 정보를 수집하지 않습니다.
+v4 随机标识符	v4 random identifier	v4 ランダム識別子	v4 랜덤 식별자
+上一级	Parent folder	上位フォルダ	상위 폴더
+下午好	Good afternoon	こんにちは	좋은 오후입니다
+下拉可刷新状态	Pull down to refresh state	下に引いて状態を更新	아래로 당겨 상태 새로고침
+下行/上行估算	Downlink / uplink estimate	下り/上り推定	다운로드/업로드 추정
+不可达	Unreachable	到達不可能	연결 불가
+不支持的算法：%s	Unsupported algorithm: %s	サポートされていないアルゴリズム：%s	지원하지 않는 알고리즘: %s
+不是合法的 JSON 对象或数组	Not a valid JSON object or array	有効な JSON オブジェクトまたは配列ではありません	올바른 JSON 객체 또는 배열이 아닙니다
+两	liang	両	냥
+中午好	Good midday	こんにちは	안녕하세요
+丰富	Rich	リッチ	풍부
+主机名或 IP	Hostname or IP	ホスト名または IP	호스트 이름 또는 IP
+主机域名或 IP	Hostname or IP	ホスト名または IP	호스트 이름 또는 IP
+主板 / 平台	Board / Platform	ボード / プラットフォーム	보드 / 플랫폼
+主色提取	Color Extraction	メインカラー抽出	기본 색상 추출
+主要配色	Main colors	主な配色	주요 색상
+主题已切换：%s	Theme switched: %s	テーマを切り替えました：%s	테마 전환됨: %s
+主题模式	Theme mode	テーマモード	테마 모드
+主题色	Accent color	テーマカラー	테마 색상
+九宫格 / N×N 切分并保存	Grid / N×N split and save	九宮格 / N×N 分割して保存	9분할 / N×N 분할 후 저장
+九宫格切图	Grid Split	九宮格分割	9분할 이미지
+二维码	QR Code	QR コード	QR 코드
+二维码保存失败	Failed to save QR code	QR コードの保存に失敗	QR 코드 저장 실패
+二维码内容	QR code content	QR コードの内容	QR 코드 내용
+二维码已保存	QR code saved	QR コードを保存しました	QR 코드가 저장되었습니다
+二维码生成	QR Code Generator	QR コード生成	QR 코드 생성
+亩	mu	畝	무
+亮度、分辨率、刷新率	Brightness, resolution, refresh rate	明るさ、解像度、リフレッシュレート	밝기, 해상도, 주사율
+亮度、外观与自动锁定	Brightness, appearance and auto-lock	明るさ、外観、自動ロック	밝기, 화면 스타일, 자동 잠금
+仅在设备本地保存最近 20 条	Only the latest 20 entries are stored locally	最新 20 件のみ端末内に保存	최근 20개 항목만 기기에 저장
+仅收藏	Favorites only	お気に入りのみ	즐겨찾기만
+仅看收藏	Favorites only	お気に入りのみ表示	즐겨찾기만 보기
+今天就是你的生日，生日快乐！	Today is your birthday. Happy birthday!	今日はあなたの誕生日です。お誕生日おめでとう！	오늘이 바로 생일이에요. 생일 축하합니다!
+从	From	から	부터
+从相册选择图片	Choose image from library	ライブラリから画像を選択	앨범에서 이미지 선택
+以太网	Ethernet	イーサネット	이더넷
+传感器	Sensors	センサー	센서
+低数据模式	Low Data Mode	低データモード	저데이터 모드
+低电量模式	Low Power Mode	低電力モード	저전력 모드
+体验全部基础 / 扩展 / Overlay / Window / Glass 组件	Explore all Basic / Extended / Overlay / Window / Glass components	基本 / 拡張 / Overlay / Window / Glass コンポーネントをすべて体験	기본 / 확장 / Overlay / Window / Glass 컴포넌트 모두 체험
+使用中	In use	使用中	사용 중
+例如 example.com	e.g. example.com	例：example.com	예: example.com
+例如 sqrt(2)*pi^2+3	e.g. sqrt(2)*pi^2+3	例：sqrt(2)*pi^2+3	예: sqrt(2)*pi^2+3
+便签	Notes	メモ	메모
+便签与剪贴板	Notes & Clipboard	メモとクリップボード	메모 및 클립보드
+便签剪贴板	Notes / Clipboard	メモ・クリップボード	메모/클립보드
+便签已保存到本地	Note saved locally	メモを端末に保存しました	메모가 기기에 저장되었습니다
+便签已删除	Note deleted	メモを削除しました	메모가 삭제되었습니다
+便签已清空	Notes cleared	メモをすべて消去しました	메모를 모두 지웠습니다
+保存	Save	保存	저장
+保存 PNG	Save PNG	PNG を保存	PNG 저장
+保存 PNG 到文件	Save PNG to file	PNG をファイルに保存	PNG를 파일로 저장
+保存便签	Save note	メモを保存	메모 저장
+保存到文件	Save to file	ファイルに保存	파일로 저장
+保存失败	Save failed	保存に失敗	저장 실패
+保存失败，请检查存储权限	Save failed. Please check storage permissions.	保存に失敗しました。ストレージ権限を確認してください。	저장 실패. 저장소 권한을 확인하세요.
+信号强度	Signal strength	信号強度	신호 강도
+修改时间	Modified	更新日時	수정 시간
+充电中	Charging	充電中	충전 중
+克	gram	グラム	그램
+全部	All	すべて	전체
+全部保存到文件	Save all to file	すべてファイルに保存	모두 파일로 저장
+全部工具（%d）	All tools (%d)	すべてのツール（%d）	전체 도구 (%d)
+公网 IP	Public IP	公開 IP	공용 IP
+公网 IP 通过 api.ipify.org 查询，仅在点击刷新时访问网络；局域网 IP 从本机网卡读取，不上传任何数据。需要授予「本地网络」权限以完成端口探测和 DNS 解析。	The public IP is queried from api.ipify.org; the network is only accessed when you tap refresh. The LAN IP is read from the local network interface and no data is uploaded. Grant "Local Network" permission to enable port probing and DNS lookup.	公衆 IP は api.ipify.org で照会し、更新をタップしたときのみネットワークにアクセスします。LAN IP は端末のネットワークインターフェースから読み取り、データは一切送信しません。ポート調査と DNS 解析を行うには「ローカルネットワーク」の許可が必要です。	공용 IP는 api.ipify.org에서 조회하며, 새로고침을 누를 때만 네트워크에 접속합니다. LAN IP는 기기 네트워크 인터페이스에서 읽으며 어떤 데이터도 업로드하지 않습니다. 포트 탐색과 DNS 조회를 하려면 "로컬 네트워크" 권한이 필요합니다.
+公网 IP：%s	Public IP: %s	公開 IP：%s	공용 IP: %s
+公顷	hectare	ヘクタール	헥타르
+共 %d 个应用	%d apps	%d 個のアプリ	앱 %d개
+共 %d 项	%d items	%d 項目	%d개 항목
+共 %s	%s total	合計 %s	총 %s
+关于	About	情報	정보
+关于手机	About phone	端末情報	휴대전화 정보
+关于本机	About	この端末について	이 기기 정보
+关于本机、软件更新	About, software update	この端末について、ソフトウェア更新	이 기기 정보, 소프트웨어 업데이트
+关闭	Close	閉じる	닫기
+其他	Other	その他	기타
+其它	Other	その他	기타
+内存占用 %d%% · %s 可用	Memory %d%% · %s free	メモリ %d%% · 空き %s	메모리 %d%% · 사용 가능 %s
+内容	Content	内容	내용
+内部存储	Internal storage	内部ストレージ	내부 저장소
+写点什么…	Write something…	何か書いてください…	무언가 적어 보세요…
+出生日期	Date of birth	生年月日	생년월일
+出生日期不能晚于当前时间	Birth date cannot be later than now	生年月日は現在より後にできません	생년월일은 현재 시간보다 늦을 수 없습니다
+出生时间：%s	Birth time: %s	出生時刻：%s	출생 시각: %s
+出生至今的天数与秒数	Days and seconds since birth	誕生からの日数と秒数	태어난 후 지난 일수와 초
+函数括号不匹配	Unbalanced function parentheses	関数の括弧が対応していません	함수 괄호가 일치하지 않습니다
+分享文件	Share file	ファイルを共有	파일 공유
+分享文本	Share text	テキストを共有	텍스트 공유
+分析主色与配色	Extract dominant and palette colors	メインカラーと配色を分析	기본 색상과 배색 분석
+分析完成	Analysis complete	分析完了	분석 완료
+分钟	minute	分	분
+切分图片	Split image	画像を分割	이미지 분할
+切分失败	Split failed	分割に失敗	분할 실패
+切分结果 · %d 张	Slices · %d images	分割結果 · %d 枚	분할 결과 · %d장
+切分设置	Split settings	分割設定	분할 설정
+列表风格 A	List style A	リストスタイル A	목록 스타일 A
+列表风格 B	List style B	リストスタイル B	목록 스타일 B
+创建	Create	作成	만들기
+删除	Delete	削除	삭제
+删除「%s」？	Delete “%s”?	「%s」を削除しますか？	“%s”을(를) 삭제할까요?
+删除便签「%s」？	Delete note “%s”?	メモ「%s」を削除しますか？	메모 “%s”을(를) 삭제할까요?
+删除后无法恢复。	This cannot be undone.	削除すると元に戻せません。	삭제 후 복구할 수 없습니다.
+到	To	へ	까지
+刷新 IP 信息	Refresh IP info	IP 情報を更新	IP 정보 새로고침
+刷新中…	Refreshing…	更新中…	새로고침 중…
+刷新率	Refresh rate	リフレッシュレート	주사율
+剪贴板为空	Clipboard is empty	クリップボードは空です	클립보드가 비어 있습니다
+剪贴板历史（%d）	Clipboard history (%d)	クリップボード履歴（%d）	클립보드 기록 (%d)
+功能分类	Categories	機能カテゴリ	기능 분류
+功能总数	Total tools	機能数	기능 총수
+加密	Encrypt	暗号化	암호화
+包名	Package name	パッケージ名	패키지 이름
+千克	kilogram	キログラム	킬로그램
+千米	kilometer	キロメートル	킬로미터
+单位	Unit	単位	단위
+单位换算	Unit Converter	単位換算	단위 변환
+卡片	Card	カード	카드
+历史已清空	History cleared	履歴を消去しました	기록을 지웠습니다
+压缩	Compress	圧縮	압축
+压缩参数	Compression settings	圧縮設定	압축 설정
+压缩图已保存 · %d×%d	Compressed image saved · %d×%d	圧縮画像を保存しました · %d×%d	압축 이미지 저장됨 · %d×%d
+压缩失败	Compression failed	圧縮に失敗	압축 실패
+压缩完成	Compression complete	圧縮完了	압축 완료
+压缩并保存	Compress and save	圧縮して保存	압축 후 저장
+压缩结果	Compression result	圧縮結果	압축 결과
+压缩质量：%d%%	Compression quality: %d%%	圧縮品質：%d%%	압축 품질: %d%%
+厘米	centimeter	センチメートル	센티미터
+原单位	From unit	元の単位	변환 전 단위
+原图 %d × %d · %s	Original %d × %d · %s	元画像 %d × %d · %s	원본 %d × %d · %s
+参数	Parameters	パラメータ	매개변수
+取消	Cancel	キャンセル	취소
+取色 · 纯色图片生成	Color · Solid image	色 · 単色画像	색상 · 단색 이미지
+取色与调色	Color & Palette	色の取得と調整	색상 추출 및 팔레트
+可用存储 %s / %s	Free %s / %s	空き %s / %s	사용 가능 %s / %s
+可访问互联网	Internet reachable	インターネットに接続可能	인터넷 접속 가능
+可读 / 可写	Readable / Writable	読み取り / 書き込み可能	읽기 / 쓰기 가능
+名称	Name	名前	이름
+吨	ton	トン	톤
+启用 GlassTopAppBar 与 GlassNavigationBar（Android 13+）	Enable GlassTopAppBar and GlassNavigationBar (Android 13+)	GlassTopAppBar と GlassNavigationBar を有効化（Android 13+）	GlassTopAppBar 및 GlassNavigationBar 사용(Android 13+)
+启用浮动快捷按钮	Enable floating quick button	フローティングショートカットボタンを有効化	플로팅 빠른 버튼 사용
+周	week	週	주
+哈希 / AES	Hash / AES	ハッシュ / AES	해시 / AES
+哈希摘要	Hash Digest	ハッシュ値	해시 요약
+哈希校验	Hash Verify	ハッシュ検証	해시 검증
+图像	Image	画像	이미지
+图像与二维码	Image & QR	画像と QR	이미지 및 QR
+图片压缩	Image Compress	画像圧縮	이미지 압축
+图片压缩 / 九宫格	Compress / Grid	圧縮 / 九宮格	압축 / 9분할
+图片压缩 · 九宫格切图 · 主色提取	Compress · Grid split · Palette	画像圧縮 · 九宮格分割 · メインカラー抽出	이미지 압축 · 9분할 · 기본 색상 추출
+图片已载入	Image loaded	画像を読み込みました	이미지를 불러왔습니다
+型号标识	Model identifier	モデル識別子	모델 식별자
+域名	Domain	ドメイン	도메인
+基于 MIUIX Compose UI（0.9.5-rc08）打造的全能安卓工具箱，覆盖全部基础组件、扩展组件、Overlay/Window 浮层与 Glass 玻璃组件。所有数据仅保存在本地。	An all-in-one Android toolbox built on MIUIX Compose UI (0.9.5-rc08), covering all basic, extended, Overlay/Window and Glass components. All data is stored locally.	MIUIX Compose UI（0.9.5-rc08）で構築したオールインワン Android ツールボックス。基本・拡張コンポーネント、Overlay/Window レイヤー、Glass コンポーネントをすべて網羅しています。データはすべて端末内に保存されます。	MIUIX Compose UI(0.9.5-rc08)로 만든 올인원 Android 도구함으로, 기본·확장 컴포넌트, Overlay/Window 레이어, Glass 컴포넌트를 모두 갖추고 있습니다. 모든 데이터는 기기에만 저장됩니다.
+基础信息	Basic info	基本情報	기본 정보
+填入当前毫秒	Fill current ms	現在のミリ秒を入力	현재 밀리초 입력
+填入当前秒	Fill current s	現在の秒を入力	현재 초 입력
+声音与触感	Sound & haptics	サウンドと触覚	소리 및 진동
+声音设置	Sound settings	サウンド設定	소리 설정
+处理器架构	Processor architecture	プロセッサアーキテクチャ	프로세서 아키텍처
+处理结果	Result	処理結果	처리 결과
+复制	Copy	コピー	복사
+复制全部	Copy all	すべてコピー	전체 복사
+复制全部信息	Copy all info	すべての情報をコピー	모든 정보 복사
+复制内容	Copy content	内容をコピー	내용 복사
+复制结果	Copy result	結果をコピー	결과 복사
+复制路径	Copy path	パスをコピー	경로 복사
+外观	Appearance	外観	화면 스타일
+外观与主题	Appearance & theme	外観とテーマ	화면 스타일 및 테마
+外观模式	Appearance mode	外観モード	화면 모드
+大写	Uppercase	大文字	대문자
+大写字母 A-Z	Uppercase A-Z	大文字 A-Z	대문자 A-Z
+大小	Size	サイズ	크기
+大文件扫描（只读）	Large file scan (read-only)	大きいファイルのスキャン（読み取り専用）	대용량 파일 스캔(읽기 전용)
+天	day	日	일
+存储	Storage	ストレージ	저장소
+存储可用空间	Free storage	空きストレージ	사용 가능 저장소
+存储已用 %d%%	Storage used %d%%	ストレージ使用量 %d%%	저장소 사용 %d%%
+存储总容量	Total storage	総ストレージ容量	전체 저장소
+存储浏览	Storage Browser	ストレージ閲覧	저장소 탐색
+存储浏览 · MD5 · 大文件扫描	Storage · MD5 · Large-file scan	ストレージ · MD5 · 大容量ファイルスキャン	저장소 · MD5 · 대용량 파일 스캔
+存储空间	Storage	ストレージ容量	저장 공간
+存储空间管理	Storage management	ストレージ管理	저장 공간 관리
+存储设置	Storage settings	ストレージ設定	저장소 설정
+存在多余字符 '%s'	Unexpected trailing characters '%s'	余分な文字があります '%s'	불필요한 문자가 있습니다 '%s'
+安全补丁	Security patch	セキュリティパッチ	보안 패치
+完成	Done	完了	완료
+宽 %d · 高 %d	W %d · H %d	幅 %d · 高さ %d	너비 %d · 높이 %d
+宽度 (px)	Width (px)	幅 (px)	너비 (px)
+密文格式应为 <IV>:<密文>	Ciphertext must be <IV>:<ciphertext>	暗号文の形式は <IV>:<暗号文> である必要があります	암호문 형식은 <IV>:<암호문>이어야 합니다
+密码	Password	パスワード	비밀번호
+密码长度：%d	Password length: %d	パスワードの長さ：%d	비밀번호 길이: %d
+密钥（任意长度，内部做 SHA-256 派生）	Key (any length, derived with SHA-256 internally)	鍵（任意の長さ、内部的に SHA-256 で派生）	키(임의 길이, 내부에서 SHA-256 파생)
+将删除本地便签与剪贴板历史，此操作不可恢复。	This will delete local notes and clipboard history. It cannot be undone.	ローカルのメモとクリップボード履歴を削除します。この操作は元に戻せません。	기기의 메모와 클립보드 기록을 삭제합니다. 이 작업은 되돌릴 수 없습니다.
+将清空收藏、最近使用、便签与外观设置，文件不会被删除。	This clears favorites, recent items, notes and appearance settings. Files are not deleted.	お気に入り、最近使った項目、メモ、外観設定を消去します。ファイルは削除されません。	즐겨찾기, 최근 사용, 메모, 화면 설정을 지웁니다. 파일은 삭제되지 않습니다.
+小写	Lowercase	小文字	소문자
+小写字母 a-z	Lowercase a-z	小文字 a-z	소문자 a-z
+小时	hour	時間	시간
+尺寸范围 1-8192 px	Size range 1-8192 px	サイズ範囲 1-8192 px	크기 범위 1-8192 px
+尺寸：%d × %d px\n体积：%s	Size: %d × %d px\nSize on disk: %s	サイズ：%d × %d px\n容量：%s	크기: %d × %d px\n용량: %s
+局域网 IP	LAN IP	LAN IP	LAN IP
+局域网 IP：%s\n公网 IP：%s	LAN IP: %s\nPublic IP: %s	LAN IP：%s\n公開 IP：%s	LAN IP: %s\n공용 IP: %s
+屏幕像素尺寸	Screen pixel size	画面のピクセルサイズ	화면 픽셀 크기
+屏幕分辨率	Screen resolution	画面解像度	화면 해상도
+屏幕逻辑尺寸	Screen logical size	画面の論理サイズ	화면 논리 크기
+工具	Tools	ツール	도구
+已保存 %d 张到「%s」	Saved %d images to “%s”	%d 枚を「%s」に保存しました	%d장을 “%s”에 저장했습니다
+已保存压缩图到 Download/DefaultTool	Compressed image saved to Download/DefaultTool	圧縮画像を Download/DefaultTool に保存しました	압축 이미지를 Download/DefaultTool에 저장했습니다
+已保存：%s	Saved: %s	保存しました：%s	저장됨: %s
+已充满	Fully charged	満充電	완충됨
+已关闭液态玻璃	Liquid Glass turned off	リキッドグラスをオフにしました	리퀴드 글래스 꺼짐
+已切成 %d 张	Split into %d images	%d 枚に分割しました	%d장으로 분할했습니다
+已复制	Copied	コピーしました	복사됨
+已复制 %s	Copied %s	%s をコピーしました	%s 복사됨
+已复制便签内容	Note content copied	メモの内容をコピーしました	메모 내용이 복사되었습니다
+已复制全部 UUID	All UUIDs copied	すべての UUID をコピーしました	모든 UUID 복사됨
+已复制全部设备信息	All device info copied	すべての端末情報をコピーしました	모든 기기 정보 복사됨
+已复制到剪贴板	Copied to clipboard	クリップボードにコピーしました	클립보드에 복사됨
+已复制第 %d 组	Copied group %d	%d 番目をコピーしました	%d번째 그룹 복사됨
+已复制结果	Result copied	結果をコピーしました	결과 복사됨
+已存活	Alive for	生存時間	생존 기간
+已存活 %d 天 · 约 %d 年 %d 个月 · 当天第 %d 小时，共约 %d 秒	Alive for %d days · about %d years %d months · hour %d of the day · about %d seconds in total	%d 日生存 · 約 %d 年 %d か月 · その日の %d 時間目 · 合計約 %d 秒	%d일 생존 · 약 %d년 %d개월 · 오늘 %d번째 시간 · 총 약 %d초
+已存活 %d 天 · 约 %d 年 · 当天第 %d 小时，共约 %d 秒	Alive for %d days · about %d years · hour %d of the day · about %d seconds in total	%d 日生存 · 約 %d 年 · その日の %d 時間目 · 合計約 %d 秒	%d일 생존 · 약 %d년 · 오늘 %d번째 시간 · 총 약 %d초
+已开启	On	オン	켜짐
+已开启液态玻璃	Liquid Glass turned on	リキッドグラスをオンにしました	리퀴드 글래스 켜짐
+已恢复默认设置	Default settings restored	デフォルト設定に戻しました	기본 설정으로 복원되었습니다
+已打开 %s	Opened %s	%s を開きました	%s 열림
+已打开组件展厅	Component gallery opened	コンポーネントギャラリーを開きました	컴포넌트 갤러리를 열었습니다
+已更新收藏	Favorites updated	お気に入りを更新しました	즐겨찾기가 업데이트되었습니다
+已更新生命计时	Life counter updated	生存時間を更新しました	생존 시간이 업데이트되었습니다
+已清空历史	History cleared	履歴を消去しました	기록을 지웠습니다
+已生成 %d × %d	Generated %d × %d	%d × %d を生成しました	%d × %d 생성됨
+已生成并保存 %d 张切图	Generated and saved %d slices	%d 枚の分割画像を生成して保存しました	%d장의 분할 이미지를 생성하고 저장했습니다
+已用 %s	Used %s	使用 %s	사용 중 %s
+已粘贴	Pasted	貼り付けました	붙여넣었습니다
+已装应用 · 版本 · 快速启动	Installed apps · version · quick launch	インストール済みアプリ · バージョン · クイック起動	설치된 앱 · 버전 · 빠른 실행
+已设为主题种子色	Set as theme seed color	テーマのシードカラーに設定しました	테마 시드 색상으로 설정되었습니다
+已连接	Connected	接続済み	연결됨
+已选择卡片布局	Card layout selected	カードレイアウトを選択しました	카드 레이아웃이 선택되었습니다
+已选择紧凑布局	Compact layout selected	コンパクトレイアウトを選択しました	컴팩트 레이아웃이 선택되었습니다
+已选择舒适布局	Comfortable layout selected	ゆったりレイアウトを選択しました	편안한 레이아웃이 선택되었습니다
+已选色 %s	Picked color %s	色を選択しました %s	색상 선택됨 %s
+市里	li (500 m)	市里	시리
+常用端口	Common ports	よく使うポート	자주 쓰는 포트
+平台	Platform	プラットフォーム	플랫폼
+平均主色	Average dominant color	平均メインカラー	평균 기본 색상
+平方千米	square kilometer	平方キロメートル	제곱킬로미터
+平方米	square meter	平方メートル	제곱미터
+平方英尺	square foot	平方フィート	제곱피트
+应用列表（%d）	Apps (%d)	アプリ一覧（%d）	앱 목록 (%d)
+应用名称	App name	アプリ名	앱 이름
+应用版本	App version	アプリバージョン	앱 버전
+应用管理	App Manager	アプリ管理	앱 관리
+开发者选项	Developer options	開発者向けオプション	개발자 옵션
+开发者选项 / WLAN / 显示	Developer options / WLAN / Display	開発者向けオプション / WLAN / ディスプレイ	개발자 옵션 / WLAN / 디스플레이
+开始压缩	Start compression	圧縮を開始	압축 시작
+开始扫描	Start scan	スキャン開始	스캔 시작
+开始探测	Start probe	調査を開始	탐색 시작
+开始测试（4 次）	Start test (4 times)	テスト開始（4 回）	테스트 시작(4회)
+开始解析	Start lookup	解析を開始	조회 시작
+当前主题种子色：%s	Current theme seed: %s	現在のテーマシード：%s	현재 테마 시드: %s
+当前时间	Current time	現在時刻	현재 시간
+当前目录：%s	Current folder: %s	現在のディレクトリ：%s	현재 폴더: %s
+当前网络	Current network	現在のネットワーク	현재 네트워크
+当前网络状态	Current network status	現在のネットワーク状態	현재 네트워크 상태
+当前色值：%s	Current color: %s	現在の色：%s	현재 색상: %s
+当前设备不支持该入口	This entry is not supported on this device	この端末ではこの項目は利用できません	이 기기에서는 이 항목을 지원하지 않습니다
+待处理文本	Text to process	処理するテキスト	처리할 텍스트
+快捷入口	Shortcuts	ショートカット	바로가기
+快捷操作	Quick actions	クイック操作	빠른 작업
+快速跳转系统设置页面	Quickly jump to system settings pages	システム設定ページへ素早く移動	시스템 설정 페이지로 빠르게 이동
+我活了多久	How Long Have I Lived	どれくらい生きてきたか	얼마나 살았을까
+我的便签（%d）	My notes (%d)	マイメモ（%d）	내 메모 (%d)
+我的收藏	My favorites	お気に入り	내 즐겨찾기
+打开 Android 系统设置	Open Android system settings	Android のシステム設定を開く	Android 시스템 설정 열기
+打开系统 WLAN 设置	Open system WLAN settings	システムの WLAN 設定を開く	시스템 WLAN 설정 열기
+打开系统蓝牙设置	Open system Bluetooth settings	システムの Bluetooth 設定を開く	시스템 Bluetooth 설정 열기
+扫描内部存储中体积最大的文件，仅本地统计，不会删除任何内容。	Scan internal storage for the largest files. Statistics stay local and nothing is deleted.	内部ストレージ内で最も大きいファイルをスキャンします。集計は端末内のみで行われ、何も削除されません。	내부 저장소에서 가장 큰 파일을 스캔합니다. 통계는 기기에서만 계산되며 아무것도 삭제하지 않습니다.
+扫描完成，找到 %d 个大文件	Scan complete, found %d large files	スキャン完了、%d 個の大きいファイルが見つかりました	스캔 완료, 대용량 파일 %d개 발견
+括号不匹配	Unbalanced parentheses	括弧が対応していません	괄호가 일치하지 않습니다
+按正方形网格切分，适合九宫格朋友圈、拼图封面等场景。	Split along a square grid, great for 9-grid social posts and collage covers.	正方形のグリッドで分割します。九宮格の投稿やコラージュの表紙に最適です。	정사각형 격자로 분할합니다. 9분할 게시물이나 콜라주 표지에 적합합니다.
+按毫秒解析	Parse as milliseconds	ミリ秒として解析	밀리초로 해석
+按流量计费	Metered connection	従量制接続	종량제 연결
+换算	Convert	変換	변환
+换算基于标准国际单位	Conversion is based on standard SI units	換算は標準的な国際単位に基づきます	변환은 표준 국제 단위를 기준으로 합니다
+换算失败	Conversion failed	変換に失敗	변환 실패
+换算结果	Conversion result	変換結果	변환 결과
+探测中…	Probing…	調査中…	탐색 중…
+探测目标	Probe target	調査対象	탐색 대상
+探测结果	Probe results	調査結果	탐색 결과
+提取	Extract	抽出	추출
+提取图片平均主色与占比最高的配色，用于配色参考或主题色。	Extract the average dominant color and the most common palette for color reference or theming.	画像の平均メインカラーと最頻配色を抽出し、配色の参考やテーマ色に利用します。	이미지의 평균 기본 색상과 가장 많이 사용된 배색을 추출하여 색상 참조나 테마 색으로 사용합니다.
+搜索 %d 个工具	Search %d tools	%d 個のツールを検索	도구 %d개 검색
+搜索 DefaultTool 功能	Search DefaultTool features	DefaultTool の機能を検索	DefaultTool 기능 검색
+搜索功能	Search features	機能を検索	기능 검색
+搜索工具名称或功能	Search tool names or features	ツール名や機能を検索	도구 이름이나 기능 검색
+搜索应用名称或包名	Search app name or package	アプリ名やパッケージを検索	앱 이름이나 패키지 검색
+搜索结果	Search results	検索結果	검색 결과
+搜索结果 · %d	Results · %d	検索結果 · %d	검색 결과 · %d
+摘要实时计算，全部在本地完成，不会上传输入内容。	Digests are computed in real time, entirely on device. Input is never uploaded.	ダイジェストはリアルタイムで、すべて端末内で計算されます。入力内容は送信されません。	요약은 실시간으로 계산되며 전부 기기에서 처리되고 입력 내용은 업로드되지 않습니다.
+支持 JPG / PNG / HEIC 等系统可解码格式，压缩全部在本机完成。	Supports system-decodable formats like JPG / PNG / HEIC; compression happens entirely on device.	JPG / PNG / HEIC などシステムでデコードできる形式に対応し、圧縮はすべて端末内で行われます。	JPG / PNG / HEIC 등 시스템에서 디코딩 가능한 형식을 지원하며 압축은 전부 기기에서 처리됩니다.
+支持 Monet 壁纸动态取色	Supports Monet wallpaper dynamic color	Monet 壁紙のダイナミックカラーに対応	Monet 배경화면 동적 색상 지원
+支持 简体中文、繁體中文、English、日本語、한국어	Supports Simplified Chinese, Traditional Chinese, English, 日本語, 한국어	簡体字中国語・繁体字中国語・English・日本語・한국어に対応	간체 중국어, 번체 중국어, English, 日本語, 한국어 지원
+支持括号、幂与常用函数	Supports parentheses, powers and common functions	括弧、べき乗、よく使う関数に対応	괄호, 거듭제곱, 자주 쓰는 함수 지원
+收藏	Favorites	お気に入り	즐겨찾기
+效率	Efficiency	効率	효율
+数值	Value	値	값
+数字	Digits	数字	숫자
+数字 2-9	Digits 2-9	数字 2-9	숫자 2-9
+数字格式错误	Invalid number format	数値の形式が正しくありません	숫자 형식 오류
+数据	Data	データ	데이터
+数据与关于	Data & About	データと情報	데이터 및 정보
+数量	Count	数量	수량
+文件	Files	ファイル	파일
+文件与校验	Files & verification	ファイルと検証	파일 및 검증
+文件信息	File info	ファイル情報	파일 정보
+文件哈希校验	File hash verification	ファイルハッシュ検証	파일 해시 검증
+文件夹	Folder	フォルダ	폴더
+文件夹名称	Folder name	フォルダ名	폴더 이름
+文件属性与哈希校验	File properties & hash verification	ファイル属性とハッシュ検証	파일 속성 및 해시 검증
+文件校验	File verification	ファイル検証	파일 검증
+文件管理	File management	ファイル管理	파일 관리
+文件详情	File details	ファイルの詳細	파일 상세
+文本	Text	テキスト	텍스트
+文本 / 链接一键转二维码	Convert text / link to QR code in one tap	テキスト / リンクをワンタップで QR コード化	텍스트 / 링크를 한 번에 QR 코드로 변환
+文本与 Base64 互转	Convert text to/from Base64	テキストと Base64 の相互変換	텍스트와 Base64 상호 변환
+文本与计算	Text & calculation	テキストと計算	텍스트 및 계산
+文本与计算工具	Text & calculation tools	テキストと計算ツール	텍스트 및 계산 도구
+文本工具	Text Tools	テキストツール	텍스트 도구
+文本生成二维码并保存	Generate and save QR code from text	テキストから QR コードを生成して保存	텍스트로 QR 코드 생성 후 저장
+斤	jin (500 g)	斤	근
+新建便签	New note	新規メモ	새 메모
+新建文件夹	New folder	新規フォルダ	새 폴더
+新建本地便签	New local note	ローカルメモを新規作成	새 로컬 메모
+无互联网	No internet	インターネットなし	인터넷 없음
+无扩展名	No extension	拡張子なし	확장자 없음
+无法打开「%s」，已尝试跳转应用设置	Could not open “%s”; tried jumping to app settings	「%s」を開けませんでした。アプリ設定への移動を試みました	“%s”을(를) 열 수 없어 앱 설정으로 이동을 시도했습니다
+无法打开应用详情	Could not open app details	アプリの詳細を開けませんでした	앱 상세를 열 수 없습니다
+无法读取文件	Could not read file	ファイルを読み取れませんでした	파일을 읽을 수 없습니다
+无法连接：%s	Connection failed: %s	接続できません：%s	연결 실패: %s
+无法连通	Unreachable	到達できません	연결할 수 없음
+无线局域网	Wi-Fi	Wi-Fi	Wi-Fi
+无障碍	Accessibility	ユーザー補助	접근성
+无障碍服务	Accessibility services	ユーザー補助サービス	접근성 서비스
+日期 yyyy-MM-dd HH:mm:ss	Date yyyy-MM-dd HH:mm:ss	日付 yyyy-MM-dd HH:mm:ss	날짜 yyyy-MM-dd HH:mm:ss
+日期 → 时间戳	Date → Timestamp	日付 → タイムスタンプ	날짜 → 타임스탬프
+日期格式：yyyy-MM-dd HH:mm:ss	Date format: yyyy-MM-dd HH:mm:ss	日付形式：yyyy-MM-dd HH:mm:ss	날짜 형식: yyyy-MM-dd HH:mm:ss
+日期转时间戳	Date to timestamp	日付をタイムスタンプへ	날짜를 타임스탬프로
+日本語	日本語	日本語	日本語
+早上好	Good morning	おはようございます	좋은 아침입니다
+时区	Time zone	タイムゾーン	시간대
+时间	Time	時刻	시간
+时间戳 → 日期	Timestamp → Date	タイムスタンプ → 日付	타임스탬프 → 날짜
+时间戳 ↔ 日期	Timestamp ↔ Date	タイムスタンプ ↔ 日付	타임스탬프 ↔ 날짜
+时间戳超出范围	Timestamp out of range	タイムスタンプが範囲外です	타임스탬프가 범위를 벗어났습니다
+时间戳转换	Timestamp Converter	タイムスタンプ変換	타임스탬프 변환
+时间戳转日期	Timestamp to date	タイムスタンプを日付へ	타임스탬프를 날짜로
+显示与亮度	Display & Brightness	ディスプレイと明るさ	디스플레이 및 밝기
+显示全部	Show all	すべて表示	모두 표시
+显示系统应用	Show system apps	システムアプリを表示	시스템 앱 표시
+显示设置	Display settings	ディスプレイ設定	디스플레이 설정
+晚上好	Good evening	こんばんは	좋은 저녁입니다
+暂无历史，复制文本后会自动记录	No history yet. Copied text is recorded automatically.	履歴はまだありません。テキストをコピーすると自動的に記録されます	기록이 없습니다. 텍스트를 복사하면 자동으로 기록됩니다
+暂无工具	No tools	ツールがありません	도구가 없습니다
+暂无文件	No files	ファイルがありません	파일이 없습니다
+暮紫	Twilight Purple	トワイライトパープル	트와일라이트 퍼플
+更多功能	More features	その他の機能	더 많은 기능
+最后修改	Last modified	最終更新	최종 수정
+最大边长比例：%d%%（上限 2048px）	Max edge ratio: %d%% (cap 2048px)	最大辺の比率：%d%%（上限 2048px）	최대 변 비율: %d%% (상한 2048px)
+最近使用	Recent	最近使った項目	최근 사용
+最长边	Longest edge	最長辺	가장 긴 변
+有线网络	Wired network	有線ネットワーク	유선 네트워크
+未命名便签	Untitled note	無題のメ모	제목 없는 메모
+未命名笔记	Untitled note	無題のノート	제목 없는 노트
+未在「内部存储」或「DefaultTool输出」中找到文件。可先在文件页或图像工具中生成文件。	No files found in “Internal storage” or “DefaultTool Output”. Generate files first in the Files tab or image tools.	「内部ストレージ」や「DefaultTool 出力」にファイルが見つかりません。先にファイルタブや画像ツールでファイルを作成してください。	“내부 저장소” 또는 “DefaultTool 출력”에서 파일을 찾지 못했습니다. 먼저 파일 탭이나 이미지 도구에서 파일을 생성하세요.
+未开启	Off	オフ	꺼짐
+未知	Unknown	不明	알 수 없음
+未知函数 %s	Unknown function %s	未知の関数 %s	알 수 없는 함수 %s
+未知标识 %s	Unknown identifier %s	未知の識別子 %s	알 수 없는 식별자 %s
+未解析到地址	No address resolved	アドレスが解決できませんでした	주소를 확인하지 못했습니다
+未连接	Not connected	未接続	연결 안 됨
+未选择图片	No image selected	画像が選択されていません	이미지가 선택되지 않았습니다
+本地便签	Local notes	ローカルメモ	로컬 메모
+本地保存 · 历史记录	Saved locally · History	端末内保存 · 履歴	기기 저장 · 기록
+本地数据已清理	Local data cleared	ローカルデータを消去しました	로컬 데이터가 정리되었습니다
+本地文件 MD5 / SHA-256	Local file MD5 / SHA-256	ローカルファイルの MD5 / SHA-256	로컬 파일 MD5 / SHA-256
+本地离线便签	Local offline notes	ローカルのオフラインメモ	로컬 오프라인 메모
+本应用设置	App settings	このアプリの設定	이 앱 설정
+本机地址	Local addresses	端末のアドレス	기기 주소
+本机局域网 IP 与公网 IP	LAN and public IP of this device	端末の LAN IP と公開 IP	기기의 LAN IP와 공용 IP
+权限与追踪	Permissions & tracking	権限とトラッキング	권한 및 추적
+查看与管理 Wi-Fi	View and manage Wi-Fi	Wi-Fi の表示と管理	Wi-Fi 보기 및 관리
+查看全部基础、扩展、浮层与玻璃组件	View all basic, extended, overlay and glass components	基本・拡張・オーバーレイ・ガラスの全コンポーネントを見る	기본, 확장, 오버레이, 글래스 컴포넌트 모두 보기
+查询中…	Querying…	照会中…	조회 중…
+查询公网 IP	Query public IP	公開 IP を照会	공용 IP 조회
+查询失败	Query failed	照会に失敗	조회 실패
+查询失败：%s	Query failed: %s	照会に失敗：%s	조회 실패: %s
+标题	Title	タイトル	제목
+校验 · 美化 · 压缩	Validate · Beautify · Minify	検証 · 整形 · 圧縮	검증 · 미화 · 압축
+格式不正确	Invalid format	形式が正しくありません	형식이 올바르지 않습니다
+格式化	Format	整形	포맷
+格式化、压缩与校验	Format, minify and validate	整形、圧縮、検証	포맷, 압축, 검증
+格式化结果	Formatted result	整形結果	포맷 결과
+检测中…	Detecting…	検出中…	감지 중…
+检测主机端口是否开放	Check whether host ports are open	ホストのポートが開いているか確認	호스트 포트가 열려 있는지 확인
+森绿	Forest Green	フォレストグリーン	포레스트 그린
+模式	Mode	モード	모드
+正在读取应用列表…	Reading app list…	アプリ一覧を読み込み中…	앱 목록을 불러오는 중…
+此目录为空或无权访问	This folder is empty or access is denied	このディレクトリは空か、アクセス権がありません	이 폴더가 비어 있거나 접근 권한이 없습니다
+毫克	milligram	ミリグラム	밀리그램
+毫秒时间戳	Timestamp in ms	ミリ秒タイムスタンプ	밀리초 타임스탬프
+毫米	millimeter	ミリメートル	밀리미터
+没有匹配的工具	No matching tools	一致するツールがありません	일치하는 도구가 없습니다
+没有匹配的工具。	No matching tools.	一致するツールがありません。	일치하는 도구가 없습니다.
+没有找到匹配的工具，换个关键词试试。	No matching tools. Try another keyword.	一致するツールが見つかりません。別のキーワードで試してください。	일치하는 도구를 찾지 못했습니다. 다른 키워드로 시도해 보세요.
+浅色	Light	ライト	라이트
+测试中…	Testing…	テスト中…	테스트 중…
+测试密钥构建	Test key build	テスト鍵の構築	테스트 키 생성
+测试结果	Test results	テスト結果	테스트 결과
+浏览全部 MIUIX 组件	Browse all MIUIX components	MIUIX の全コンポーネントを見る	MIUIX 전체 컴포넌트 탐색
+海蓝	Ocean Blue	オーシャンブルー	오션 블루
+消息摘要与 AES 加解密	Message digests and AES encryption/decryption	メッセージダイジェストと AES 暗号化・復号	메시지 다이제스트 및 AES 암호화/복호화
+液态玻璃界面	Liquid Glass interface	リキッドグラス UI	리퀴드 글래스 UI
+深色	Dark	ダーク	다크
+清理本地便签与历史	Clear local notes and history	ローカルのメモと履歴を消去	로컬 메모 및 기록 정리
+清空	Clear	消去	지우기
+清空全部便签	Clear all notes	すべてのメモを消去	모든 메모 지우기
+清空剪贴板历史	Clear clipboard history	クリップボード履歴を消去	클립보드 기록 지우기
+清除	Clear	クリア	지우기
+清除全部本地数据？	Clear all local data?	ローカルデータをすべて消去しますか？	모든 로컬 데이터를 지우시겠습니까?
+清除本地数据	Clear local data	ローカルデータを消去	로컬 데이터 지우기
+点击下方按钮新建一条便签，标题与正文仅保存在本机，不会联网。	Tap the button below to create a note. Title and body stay on device; no network access.	下のボタンをタップしてメモを作成します。タイトルと本文は端末内にのみ保存され、通信しません。	아래 버튼을 눌러 메모를 만드세요. 제목과 본문은 기기에만 저장되며 네트워크를 사용하지 않습니다.
+版本	Version	バージョン	버전
+物理内存	Physical memory	物理メモリ	물리 메모리
+状态已刷新	Status refreshed	状態を更新しました	상태가 새로고침되었습니다
+玫红	Rose Red	ローズレッド	로즈 레드
+玻璃搜索浮层	Glass search overlay	ガラス検索オーバーレイ	글래스 검색 오버레이
+珊瑚	Coral	コーラル	코랄
+琥珀	Amber	アンバー	앰버
+生命	Life	生命	생명
+生成 8 组密码	Generate 8 passwords	パスワードを 8 組生成	비밀번호 8개 생성
+生成 Base64、哈希、AES、JSON 后写入剪贴板	Generate Base64, hash, AES and JSON, then copy to clipboard	Base64・ハッシュ・AES・JSON を生成してクリップボードに書き込み	Base64, 해시, AES, JSON 생성 후 클립보드에 복사
+生成 UUID	Generate UUID	UUID を生成	UUID 생성
+生成 UUID v4	Generate UUID v4	UUID v4 を生成	UUID v4 생성
+生成二维码	Generate QR code	QR コードを生成	QR 코드 생성
+生成任意尺寸纯色图片	Generate solid-color images of any size	任意のサイズの単色画像を生成	임의 크기의 단색 이미지 생성
+生成失败	Generation failed	生成に失敗	생성 실패
+生成密码	Generate password	パスワードを生成	비밀번호 생성
+生成纯色图	Generate solid image	単色画像を生成	단색 이미지 생성
+生成纯色图片	Generate solid-color image	単色画像を生成	단색 이미지 생성
+生成结果	Generated results	生成結果	생성 결과
+生成规则	Generation rules	生成ルール	생성 규칙
+生成设置	Generation settings	生成設定	생성 설정
+生日倒计时	Birthday countdown	誕生日までのカウントダウン	생일 카운트다운
+电池	Battery	バッテリー	배터리
+电池健康与低电量模式	Battery health and Low Power Mode	バッテリー状態と低電力モード	배터리 상태와 저전력 모드
+电池用量与省电	Battery usage and saver	バッテリー使用量と省電力	배터리 사용량 및 절전
+电池电量	Battery level	バッテリー残量	배터리 잔량
+电池设置	Battery settings	バッテリー設定	배터리 설정
+电量 %d%%	Battery %d%%	電池残量 %d%%	배터리 %d%%
+百分号编码与还原	Percent-encoding and decoding	パーセントエンコーディングと復元	퍼센트 인코딩 및 디코딩
+盎司	ounce	オンス	온스
+目录已刷新	Folder refreshed	ディレクトリを更新しました	폴더가 새로고침되었습니다
+目标	Target	ターゲット	대상
+目标不可达：%s	Target unreachable: %s	ターゲットに到達できません：%s	대상에 연결할 수 없음: %s
+目标单位	To unit	変換後の単位	변환 후 단위
+石墨	Graphite	グラファ이트	그래파이트
+硬件 · 屏幕 · 电池 · 传感器	Hardware · Screen · Battery · Sensors	ハードウェア · 画面 · バッテリー · センサー	하드웨어 · 화면 · 배터리 · 센서
+硬件与系统	Hardware & system	ハードウェアとシステム	하드웨어 및 시스템
+硬件与系统信息	Hardware and system info	ハードウェアとシステム情報	하드웨어 및 시스템 정보
+硬件与系统概览	Hardware & system overview	ハードウェアとシステムの概要	하드웨어 및 시스템 개요
+确认清理	Confirm clear	消去を確認	정리 확인
+磅	pound	ポンド	파운드
+科学计算器	Scientific Calculator	科学電卓	공학용 계산기
+秒	second	秒	초
+秒 / 毫秒与日期互转	Convert between s / ms and date	秒 / ミリ秒と日付の相互変換	초 / 밀리초와 날짜 상호 변환
+移动数据	Mobile data	モバイルデータ	모바일 데이터
+移动数据与 SIM 卡	Mobile data and SIM	モバイルデータと SIM	모바일 데이터 및 SIM
+空目录	Empty folder	空のディレクトリ	빈 폴더
+端口	Port	ポート	포트
+端口 %d 不可用：%s	Port %d unavailable: %s	ポート %d を利用できません：%s	포트 %d 사용 불가: %s
+端口 %d 开放 · 握手耗时 %d ms	Port %d open · handshake took %d ms	ポート %d が開放 · ハンドシェイク %d ms	포트 %d 열림 · 핸드셰이크 %d ms
+端口开放	Port open	ポート開放	포트 열림
+端口开放，建立连接耗时 %.1f ms	Port open, connection established in %.1f ms	ポートが開放され、接続確立に %.1f ms	포트가 열렸으며 연결에 %.1f ms 걸렸습니다
+端口探测	Port probe	ポート調査	포트 탐색
+端口未开放或不可达	Port closed or unreachable	ポートが閉じているか到達できません	포트가 닫혀 있거나 연결할 수 없습니다
+端口范围 1-65535	Port range 1-65535	ポート範囲 1-65535	포트 범위 1-65535
+端口范围应为 1-65535	Port must be within 1-65535	ポートは 1-65535 の範囲で指定してください	포트는 1-65535 범위여야 합니다
+端口（1-65535）	Port (1-65535)	ポート（1-65535）	포트(1-65535)
+端口，默认 443	Port, default 443	ポート、既定 443	포트, 기본값 443
+端口：%d	Port: %d	ポート：%d	포트: %d
+符号	Symbols	記号	기호
+符号 !@#$…	Symbols !@#$…	記号 !@#$…	기호 !@#$…
+第 %d 次：%.1f ms	Attempt %d: %.1f ms	%d 回目：%.1f ms	%d번째: %.1f ms
+第 %d 次：失败（%s）	Attempt %d: failed (%s)	%d 回目：失敗（%s）	%d번째: 실패(%s)
+简体中文	简体中文	简体中文	简体中文
+简洁	Compact	コンパクト	간결
+算法：AES-128-CBC / PKCS7Padding，随机 16 字节 IV，输出格式为 Base64(IV):Base64(密文)，与 Android 端互通。	Algorithm: AES-128-CBC / PKCS7Padding with a random 16-byte IV. Output format is Base64(IV):Base64(ciphertext), compatible with the Android app.	アルゴリズム：AES-128-CBC / PKCS7Padding、ランダム 16 バイト IV。出力形式は Base64(IV):Base64(暗号文) で、Android 版と互換があります。	알고리즘: AES-128-CBC / PKCS7Padding, 무작위 16바이트 IV. 출력 형식은 Base64(IV):Base64(암호문)이며 Android 앱과 호환됩니다.
+管理 DefaultTool 的通知	Manage DefaultTool notifications	DefaultTool の通知を管理	DefaultTool 알림 관리
+米	meter	メートル	미터
+类别	Category	カテゴリ	카테고리
+类型	Type	タイプ	유형
+粘贴剪贴板	Paste from clipboard	クリップボードから貼り付け	클립보드에서 붙여넣기
+精确到秒的生命计时	Life counter accurate to the second	秒単位の生存時間カウンター	초 단위 생존 시간 카운터
+系统、屏幕、电池与存储	System, screen, battery and storage	システム、画面、バッテリー、ストレージ	시스템, 화면, 배터리, 저장소
+系统入口	System entries	システムの入り口	시스템 진입점
+系统应用列表	System app list	システムアプリ一覧	시스템 앱 목록
+系统快捷入口	System shortcuts	システムのショートカット	시스템 바로가기
+系统版本	System version	システムバージョン	시스템 버전
+系统设置	System settings	システム設定	시스템 설정
+系统设置入口	System settings entries	システム設定の入り口	시스템 설정 진입점
+系统设置快捷入口	System settings shortcuts	システム設定のショートカット	시스템 설정 바로가기
+系统设置页面	System settings page	システム設定ページ	시스템 설정 페이지
+系统语言	System language	システムの言語	시스템 언어
+紧凑	Compact	コンパクト	컴팩트
+繁體中文	繁體中文	繁體中文	繁體中文
+纯色图片	Solid-color image	単色画像	단색 이미지
+纯色图片已保存	Solid-color image saved	単色画像を保存しました	단색 이미지가 저장되었습니다
+组件展厅	Component Gallery	コンポーネントギャラリー	컴포넌트 갤러리
+结果	Result	結果	결과
+结果已准备：%s	Result ready: %s	結果の準備ができました：%s	결과 준비됨: %s
+结果已复制	Result copied	結果をコピーしました	결과가 복사되었습니다
+结果超出范围	Result out of range	結果が範囲外です	결과가 범위를 벗어났습니다
+结果：%s %s	Result: %s %s	結果：%s %s	결과: %s %s
+给便签起个标题	Give the note a title	メモにタイトルを付けましょう	메모에 제목을 지어 주세요
+编码	Encode	エンコード	인코딩
+编码与加密	Encoding & encryption	エンコードと暗号化	인코딩 및 암호화
+编码为 Base64	Encode to Base64	Base64 にエンコード	Base64로 인코딩
+编辑	Edit	編集	편집
+编辑便签	Edit note	メモを編集	메모 편집
+缩进空格：%d	Indent spaces: %d	インデント空白：%d	들여쓰기 공백: %d
+缺少操作数	Missing operand	オペランドが不足しています	피연산자가 없습니다
+网格	Grid	グリッド	그리드
+网络	Network	ネットワーク	네트워크
+网络信息	Network info	ネットワーク情報	네트워크 정보
+网络类型	Network type	ネットワークタイプ	네트워크 유형
+网络诊断	Network diagnostics	ネットワーク診断	네트워크 진단
+网络验证	Network verification	ネットワーク検証	네트워크 검증
+自动记录剪贴板	Auto-record clipboard	クリップボードを自動記録	클립보드 자동 기록
+自定义主题色	Custom accent color	カスタムテーマカラー	사용자 지정 테마 색상
+自定义字符集与长度	Custom charset and length	文字セットと長さをカスタマイズ	문자 집합과 길이 사용자 지정
+舒适	Comfortable	ゆったり	편안
+英寸	inch	インチ	인치
+英尺	foot	フィート	피트
+英里	mile	マイル	마일
+获取失败：%s	Fetch failed: %s	取得に失敗：%s	가져오기 실패: %s
+蓝牙	Bluetooth	Bluetooth	블루투스
+蜂窝网络	Cellular	モバイル通信	셀룰러
+行为偏好	Behavior preferences	動作設定	동작 설정
+表达式	Expression	式	식
+表达式 · 三角函数 · 幂运算	Expression · Trigonometry · Powers	式 · 三角関数 · べき乗	식 · 삼각함수 · 거듭제곱
+表达式不完整	Incomplete expression	式が不完全です	식이 완전하지 않습니다
+表达式错误	Expression error	式エラー	식 오류
+表达式错误：%s	Expression error: %s	式エラー：%s	식 오류: %s
+解密	Decrypt	復号	복호화
+解析中…	Resolving…	解析中…	확인 중…
+解析域名全部 A / AAAA 记录	Resolve all A / AAAA records for a domain	ドメインの全 A / AAAA レコードを解決	도메인의 모든 A / AAAA 레코드 확인
+解析失败或无记录	Resolution failed or no records	解析に失敗したかレコードがありません	확인 실패 또는 레코드 없음
+解析失败：%s	Resolution failed: %s	解析に失敗：%s	확인 실패: %s
+解析失败：无法解析 %s	Resolution failed: could not resolve %s	解析に失敗：%s を解決できません	확인 실패: %s을(를) 확인할 수 없습니다
+解析结果 · %d	Resolution results · %d	解析結果 · %d	확인 결과 · %d
+解码	Decode	デコード	디코딩
+解码为文本	Decode to text	テキストにデコード	텍스트로 디코딩
+计算	Calculate	計算	계산
+计算 %s	Calculate %s	%s を計算	%s 계산
+计算 MD5 / SHA-1 / SHA-256 / SHA-512	Compute MD5 / SHA-1 / SHA-256 / SHA-512	MD5 / SHA-1 / SHA-256 / SHA-512 を計算	MD5 / SHA-1 / SHA-256 / SHA-512 계산
+计算中…	Calculating…	計算中…	계산 중…
+计算全部摘要	Compute all digests	すべてのダイジェストを計算	모든 다이제스트 계산
+计算器	Calculator	電卓	계산기
+计算图片平均主色	Compute the image's average dominant color	画像の平均メインカラーを計算	이미지의 평균 기본 색상 계산
+计算失败：%s	Calculation failed: %s	計算に失敗：%s	계산 실패: %s
+计算结果	Calculation result	計算結果	계산 결과
+设为主题色	Set as accent color	テーマカラーに設定	테마 색상으로 설정
+设备	Device	端末	기기
+设备代号	Device codename	デバイスコード	기기 코드
+设备信息	Device info	端末情報	기기 정보
+设备信息已刷新	Device info refreshed	端末情報を更新しました	기기 정보가 새로고침되었습니다
+设备名称	Device name	デバイス名	기기 이름
+设备型号	Device model	デバイスモデル	기기 모델
+设备类型	Device type	デバイスタイプ	기기 유형
+设置	Settings	設定	설정
+详情	Details	詳細	상세
+语言	Language	言語	언어
+语言已切换为 %s	Language switched to %s	言語を %s に切り替えました	언어가 %s(으)로 전환되었습니다
+说明	Description	説明	설명
+请至少选择一种字符类型	Select at least one character type	少なくとも 1 種類の文字タイプを選択してください	문자 유형을 하나 이상 선택하세요
+请输入主机地址	Enter a host address	ホストアドレスを入力してください	호스트 주소를 입력하세요
+请输入便签内容	Enter note content	メモの内容を入力してください	메모 내용을 입력하세요
+请输入域名	Enter a domain name	ドメイン名を入力してください	도메인 이름을 입력하세요
+请输入数字时间戳	Enter a numeric timestamp	数値のタイムスタンプを入力してください	숫자 타임스탬프를 입력하세요
+请输入有效数值	Enter a valid value	有効な値を入力してください	올바른 값을 입력하세요
+请输入有效数字	Enter a valid number	有効な数値を入力してください	올바른 숫자를 입력하세요
+请输入有效的主机和端口	Enter a valid host and port	有効なホストとポートを入力してください	올바른 호스트와 포트를 입력하세요
+调整尺寸与 JPEG 质量	Adjust size and JPEG quality	サイズと JPEG 品質を調整	크기와 JPEG 품질 조정
+质量	Quality	品質	품질
+质量调节 · 切图 · 主色提取	Quality adjust · Grid split · Palette	品質調整 · 分割 · メインカラー抽出	품질 조절 · 분할 · 기본 색상 추출
+距离下一个生日还有 %d 天	%d days until your next birthday	次の誕生日まであと %d 日	다음 생일까지 %d일
+跟随系统	Follow system	システムに従う	시스템 따르기
+路径	Path	パス	경로
+转换结果	Conversion result	変換結果	변환 결과
+转换结果自动复制	Conversion result auto-copied	変換結果を自動コピー	변환 결과 자동 복사
+输入	Input	入力	입력
+输入 <IV>:<密文> 格式的 Base64	Enter Base64 in <IV>:<ciphertext> format	<IV>:<暗号文> 形式の Base64 を入力	<IV>:<암호문> 형식의 Base64 입력
+输入 Base64 字符串	Enter a Base64 string	Base64 文字列を入力	Base64 문자열 입력
+输入 JSON	Enter JSON	JSON を入力	JSON 입력
+输入 Unix 时间戳	Enter a Unix timestamp	Unix タイムスタンプを入力	Unix 타임스탬프 입력
+输入含 %XX 的字符串	Enter a string containing %XX	%XX を含む文字列を入力	%XX가 포함된 문자열 입력
+输入数值	Enter a value	値を入力	값 입력
+输入文本	Enter text	テキストを入力	텍스트 입력
+输入明文	Enter plaintext	平文を入力	평문 입력
+输入网址、文本或任意内容	Enter a URL, text or any content	URL、テキスト、任意の内容を入力	URL, 텍스트 또는 임의의 내용 입력
+输入自定义备注	Enter a custom remark	カスタムメモを入力	사용자 지정 메모 입력
+输入要编码的文本	Enter text to encode	エンコードするテキストを入力	인코딩할 텍스트 입력
+输入要编码的文本，如 你好 world	Enter text to encode, e.g. hello world	エンコードするテキストを入力（例：hello world）	인코딩할 텍스트 입력(예: hello world)
+输入要计算摘要的文本	Enter text to digest	ダイジェストを計算するテキストを入力	다이제스트를 계산할 텍스트 입력
+输出信息	Output info	出力情報	출력 정보
+输出目录	Output folder	出力ディレクトリ	출력 폴더
+输出结果	Output	出力結果	출력 결과
+运行内存	RAM	実行メモリ	램
+运行时间	Uptime	稼働時間	가동 시간
+还没有便签	No notes yet	メモはまだありません	아직 메모가 없습니다
+还没有收藏任何工具，点击工具右侧的星标即可收藏。	No favorites yet. Tap the star on the right of a tool to favorite it.	お気に入りはまだありません。ツールの右側の星をタップすると追加できます。	즐겨찾기가 없습니다. 도구 오른쪽의 별표를 누르면 추가됩니다.
+这里还没有文件。可以在工具页生成图片或在此新建文件夹，也可通过「文件」App 的 DefaultTool 目录拷入文件。	No files here yet. Generate images in the tools tab or create a folder; you can also copy files in via the DefaultTool folder in the Files app.	ここにはまだファイルがありません。ツールページで画像を生成したり、フォルダを新規作成したり、「ファイル」App の DefaultTool フォルダからコピーできます。	여기에는 아직 파일이 없습니다. 도구 페이지에서 이미지를 생성하거나 폴더를 만들고, '파일' 앱의 DefaultTool 폴더에서 복사할 수도 있습니다.
+连接失败：%s	Connection failed: %s	接続に失敗：%s	연결 실패: %s
+连接延迟	Connection latency	接続レイテンシ	연결 지연
+连接状态	Connection status	接続状態	연결 상태
+连接超时（%.0f 秒）	Connection timed out (%.0f s)	接続がタイムアウトしました（%.0f 秒）	연결 시간 초과(%.0f초)
+连通	Reachable	到達可能	연결 가능
+连通 %s ms	Reachable %s ms	到達可能 %s ms	연결 가능 %s ms
+退出	Exit	終了	종료
+选择图片	Select image	画像を選択	이미지 선택
+选择文件	Select file	ファイルを選択	파일 선택
+选择日期	Select date	日付を選択	날짜 선택
+选择颜色	Select color	色を選択	색상 선택
+通用	General	一般	일반
+通知、蜂窝网络、定位等权限	Notifications, cellular and location permissions	通知、モバイル通信、位置情報などの権限	알림, 셀룰러, 위치 등 권한
+通知设置	Notification settings	通知設定	알림 설정
+部分入口使用系统私有设置链接，若系统限制会自动回退到本应用设置页面。	Some entries use private system settings links and fall back to the app's settings page when restricted.	一部の入り口はシステム非公開の設定リンクを使用し、制限時はこのアプリの設定ページに自動で戻ります。	일부 진입점은 시스템 비공개 설정 링크를 사용하며, 제한 시 이 앱의 설정 페이지로 자동 전환됩니다.
+重新计算	Recalculate	再計算	다시 계산
+重新选择图片	Re-select image	画像を再選択	이미지 다시 선택
+铃声、音量与振动	Ringtone, volume and vibration	着信音、音量、振動	벨소리, 음량, 진동
+链路速率	Link speed	リンク速度	링크 속도
+长度	Length	長さ	길이
+长度 · 质量 · 数据 · 面积 · 时间	Length · Weight · Data · Area · Time	長さ · 質量 · データ · 面積 · 時間	길이 · 질량 · 데이터 · 면적 · 시간
+长度、质量、数据、面积、时间	Length, weight, data, area and time	長さ、質量、データ、面積、時間	길이, 질량, 데이터, 면적, 시간
+随机密码	Random Password	ランダムパスワード	랜덤 비밀번호
+随机密码 / UUID	Random password / UUID	ランダムパスワード / UUID	랜덤 비밀번호 / UUID
+随机密码与 UUID	Random password and UUID	ランダムパスワードと UUID	랜덤 비밀번호와 UUID
+隐私与安全性	Privacy & Security	プライバシーとセキュリティ	개인정보 보호 및 보안
+需要 6 或 8 位十六进制	6 or 8 hexadecimal digits required	6 桁または 8 桁の 16 進数が必要です	6자리 또는 8자리 16진수가 필요합니다
+青碧	Cyan Teal	シアンティール	시안 틸
+非法字符 '%s'	Illegal character '%s'	不正な文字 '%s'	잘못된 문자 '%s'
+面积	Area	面積	면적
+音量与振动	Volume & haptics	音量と振動	음량 및 진동
+预览	Preview	プレビュー	미리보기
+颜色与尺寸	Color and size	色とサイズ	색상과 크기
+首页	Home	ホーム	홈
+首页默认仅显示收藏	Home shows favorites only by default	ホームは既定でお気に入りのみ表示	홈은 기본적으로 즐겨찾기만 표시
+高度 (px)	Height (px)	高さ (px)	높이 (px)
+默认	Default	デフォルト	기본값
+进制转换	Radix Converter	基数変換	진법 변환
+二进制 / 八进制 / 十进制 / 十六进制互转	Binary / octal / decimal / hex conversion	2 / 8 / 10 / 16 進数の相互変換	2 / 8 / 10 / 16진수 상호 변환
+BMI 计算器	BMI Calculator	BMI 計算機	BMI 계산기
+身高体重与健康状况	Height, weight and health status	身長・体重と健康状態	키, 몸무게와 건강 상태
+输入数字（支持负号）	Enter a number (sign supported)	数字を入力（負号に対応）	숫자 입력(음수 지원)
+源进制	From base	元の進数	변환 전 진수
+二进制	Binary	2 進数	2진수
+八进制	Octal	8 進数	8진수
+十进制	Decimal	10 進数	10진수
+十六进制	Hexadecimal	16 進数	16진수
+无法识别的数字或进制不匹配	Unrecognized number or base mismatch	数値を認識できないか、進数が一致しません	숫자를 인식할 수 없거나 진수가 일치하지 않습니다
+身高 (cm)	Height (cm)	身長 (cm)	키 (cm)
+体重 (kg)	Weight (kg)	体重 (kg)	몸무게 (kg)
+计算 BMI	Calculate BMI	BMI を計算	BMI 계산
+BMI：%s · %s	BMI: %s · %s	BMI：%s · %s	BMI: %s · %s
+偏瘦	Underweight	低体重	저체중
+正常	Normal	標準	정상
+偏胖	Overweight	過体重	과체중
+肥胖	Obese	肥満	비만
+进制	Radix	진수	진법

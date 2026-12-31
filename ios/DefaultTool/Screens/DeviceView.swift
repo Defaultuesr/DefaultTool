@@ -15,64 +15,64 @@ struct DeviceView: View {
                     deviceHeader
 
                     if let storage, storage.total > 0 {
-                        SectionCard(title: "存储空间", icon: "internaldrive") {
+                        SectionCard(title: L.t("存储空间"), icon: "internaldrive") {
                             let used = storage.total - storage.available
                             let ratio = Double(used) / Double(storage.total)
                             ProgressView(value: min(max(ratio, 0), 1))
                                 .tint(store.accentColor)
                             HStack {
-                                Label("已用 \(TextTools.formatBytes(used))", systemImage: "circle.fill")
+                                Label(L.f("已用 %s", TextTools.formatBytes(used)), systemImage: "circle.fill")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                Text("共 \(TextTools.formatBytes(storage.total))")
+                                Text(L.f("共 %s", TextTools.formatBytes(storage.total)))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
                         }
                     }
 
-                    SectionCard(title: "快捷入口", icon: "square.grid.2x2") {
+                    SectionCard(title: L.t("快捷入口"), icon: "square.grid.2x2") {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 14) {
                             NavigationLink {
                                 DeviceInfoView()
                             } label: {
-                                DeviceQuickTile(title: "设备信息", icon: "info.circle", color: store.accentColor)
+                                DeviceQuickTile(title: L.t("设备信息"), icon: "info.circle", color: store.accentColor)
                             }
                             .buttonStyle(.plain)
                             NavigationLink {
                                 ShortcutsView()
                             } label: {
-                                DeviceQuickTile(title: "系统设置", icon: "gearshape", color: store.accentColor)
+                                DeviceQuickTile(title: L.t("系统设置"), icon: "gearshape", color: store.accentColor)
                             }
                             .buttonStyle(.plain)
                             NavigationLink {
                                 NetworkInfoView()
                             } label: {
-                                DeviceQuickTile(title: "网络信息", icon: "wifi", color: store.accentColor)
+                                DeviceQuickTile(title: L.t("网络信息"), icon: "wifi", color: store.accentColor)
                             }
                             .buttonStyle(.plain)
                             NavigationLink {
                                 FilesView()
                             } label: {
-                                DeviceQuickTile(title: "文件管理", icon: "folder", color: store.accentColor)
+                                DeviceQuickTile(title: L.t("文件管理"), icon: "folder", color: store.accentColor)
                             }
                             .buttonStyle(.plain)
                         }
                     }
 
-                    SectionCard(title: "关于本机", icon: "iphone") {
-                        KeyValueRow(label: "设备型号", value: DeviceTools.marketingName(DeviceTools.machineIdentifier()))
+                    SectionCard(title: L.t("关于本机"), icon: "iphone") {
+                        KeyValueRow(label: L.t("设备型号"), value: DeviceTools.marketingName(DeviceTools.machineIdentifier()))
                         Divider()
-                        KeyValueRow(label: "系统版本", value: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)")
+                        KeyValueRow(label: L.t("系统版本"), value: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)")
                         Divider()
-                        KeyValueRow(label: "应用版本", value: appVersion)
+                        KeyValueRow(label: L.t("应用版本"), value: appVersion)
                     }
                 }
                 .pagePadding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("设备")
+            .navigationTitle(L.t("设备"))
             .toast($toast)
         }
     }
@@ -146,16 +146,16 @@ struct DeviceInfoView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "硬件与系统", icon: "cpu") {
+            SectionCard(title: L.t("硬件与系统"), icon: "cpu") {
                 ForEach(rows.indices, id: \.self) { index in
                     KeyValueRow(label: rows[index].label, value: rows[index].value)
                     if index < rows.count - 1 { Divider() }
                 }
             }
-            SecondaryButton(title: "复制全部信息", icon: "doc.on.doc") {
+            SecondaryButton(title: L.t("复制全部信息"), icon: "doc.on.doc") {
                 let text = rows.map { "\($0.label)：\($0.value)" }.joined(separator: "\n")
                 UIPasteboard.general.string = text
-                toast = "已复制全部设备信息"
+                toast = L.t("已复制全部设备信息")
             }
         }
         .toast($toast)
@@ -175,13 +175,13 @@ struct ShortcutsView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "系统设置页面", icon: "gearshape") {
+            SectionCard(title: L.t("系统设置页面"), icon: "gearshape") {
                 ForEach(DeviceTools.shortcuts.indices, id: \.self) { index in
                     let shortcut = DeviceTools.shortcuts[index]
                     Button {
                         DeviceTools.openShortcut(shortcut) { success in
                             if !success {
-                                toast = "无法打开「\(shortcut.title)」，已尝试跳转应用设置"
+                                toast = L.f("无法打开「%s」，已尝试跳转应用设置", shortcut.title)
                             }
                         }
                     } label: {
@@ -212,7 +212,7 @@ struct ShortcutsView: View {
                     .buttonStyle(.plain)
                     if index < DeviceTools.shortcuts.count - 1 { Divider() }
                 }
-                Text("部分入口使用系统私有设置链接，若系统限制会自动回退到本应用设置页面。")
+                Text(L.t("部分入口使用系统私有设置链接，若系统限制会自动回退到本应用设置页面。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

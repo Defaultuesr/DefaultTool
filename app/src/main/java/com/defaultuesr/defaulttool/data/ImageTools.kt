@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.data
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -111,7 +113,7 @@ object ImageTools {
 
     fun hexToArgb(hex: String): Int? = runCatching {
         val clean = hex.trim().trimStart('#')
-        require(clean.length == 6 || clean.length == 8) { "需要 6 或 8 位十六进制" }
+        require(clean.length == 6 || clean.length == 8) { Loc.t("需要 6 或 8 位十六进制") }
         val full = if (clean.length == 6) "FF$clean" else clean
         full.toLong(16).toInt()
     }.getOrNull()

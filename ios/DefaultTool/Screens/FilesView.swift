@@ -22,13 +22,13 @@ struct FilesView: View {
                     pathBar
 
                     if entries.isEmpty {
-                        SectionCard(title: "空目录") {
-                            Text("这里还没有文件。可以在工具页生成图片或在此新建文件夹，也可通过「文件」App 的 DefaultTool 目录拷入文件。")
+                        SectionCard(title: L.t("空目录")) {
+                            Text(L.t("这里还没有文件。可以在工具页生成图片或在此新建文件夹，也可通过「文件」App 的 DefaultTool 目录拷入文件。"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
                     } else {
-                        SectionCard(title: "\(entries.count) 个项目", icon: "folder") {
+                        SectionCard(title: L.f("%d 个项目", entries.count), icon: "folder") {
                             ForEach(entries) { entry in
                                 fileRow(entry)
                                 if entry.id != entries.last?.id { Divider() }
@@ -39,7 +39,7 @@ struct FilesView: View {
                 .pagePadding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("文件")
+            .navigationTitle(L.t("文件"))
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -61,22 +61,22 @@ struct FilesView: View {
                     .environmentObject(store)
             }
             .confirmationDialog(
-                "删除「\(pendingDelete?.name ?? "")」？",
+                L.f("删除「%s」？", pendingDelete?.name ?? ""),
                 isPresented: Binding(
                     get: { pendingDelete != nil },
                     set: { if !$0 { pendingDelete = nil } }
                 ),
                 titleVisibility: .visible
             ) {
-                Button("删除", role: .destructive) {
+                Button(L.t("删除"), role: .destructive) {
                     if let target = pendingDelete, FileTools.delete(target.url) {
                         reload()
                     }
                     pendingDelete = nil
                 }
-                Button("取消", role: .cancel) { pendingDelete = nil }
+                Button(L.t("取消"), role: .cancel) { pendingDelete = nil }
             } message: {
-                Text("删除后无法恢复。")
+                Text(L.t("删除后无法恢复。"))
             }
         }
     }
@@ -96,7 +96,7 @@ struct FilesView: View {
                 Button {
                     if canGoUp { current = current.deletingLastPathComponent() }
                 } label: {
-                    Label("上一级", systemImage: "arrow.up")
+                    Label(L.t("上一级"), systemImage: "arrow.up")
                         .font(.footnote.weight(.medium))
                 }
                 .buttonStyle(.bordered)
@@ -106,7 +106,7 @@ struct FilesView: View {
                 Button {
                     current = ImageTools.outputDirectory
                 } label: {
-                    Label("输出目录", systemImage: "tray.and.arrow.down")
+                    Label(L.t("输出目录"), systemImage: "tray.and.arrow.down")
                         .font(.footnote.weight(.medium))
                 }
                 .buttonStyle(.bordered)
@@ -145,7 +145,7 @@ struct FilesView: View {
                         .foregroundStyle(.primary)
                         .lineLimit(1)
                         .truncationMode(.middle)
-                    Text(entry.isDirectory ? "文件夹" : "\(TextTools.formatBytes(entry.size)) · \(formatted(entry.modified))")
+                    Text(entry.isDirectory ? L.t("文件夹") : "\(TextTools.formatBytes(entry.size)) · \(formatted(entry.modified))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -161,12 +161,12 @@ struct FilesView: View {
             Button(role: .destructive) {
                 pendingDelete = entry
             } label: {
-                Label("删除", systemImage: "trash")
+                Label(L.t("删除"), systemImage: "trash")
             }
             Button {
                 UIPasteboard.general.string = entry.url.path
             } label: {
-                Label("复制路径", systemImage: "doc.on.doc")
+                Label(L.t("复制路径"), systemImage: "doc.on.doc")
             }
         }
     }
@@ -207,10 +207,10 @@ struct NewFolderAlertModifier: ViewModifier {
     let onConfirm: () -> Void
 
     func body(content: Content) -> some View {
-        content.alert("新建文件夹", isPresented: $isPresented) {
-            TextField("文件夹名称", text: $name)
-            Button("创建") { onConfirm() }
-            Button("取消", role: .cancel) {}
+        content.alert(L.t("新建文件夹"), isPresented: $isPresented) {
+            TextField(L.t("文件夹名称"), text: $name)
+            Button(L.t("创建")) { onConfirm() }
+            Button(L.t("取消"), role: .cancel) {}
         }
     }
 }
@@ -235,18 +235,18 @@ struct FileDetailSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    SectionCard(title: "基础信息", icon: "doc.text") {
-                        KeyValueRow(label: "名称", value: entry.name)
+                    SectionCard(title: L.t("基础信息"), icon: "doc.text") {
+                        KeyValueRow(label: L.t("名称"), value: entry.name)
                         Divider()
-                        KeyValueRow(label: "大小", value: TextTools.formatBytes(entry.size))
+                        KeyValueRow(label: L.t("大小"), value: TextTools.formatBytes(entry.size))
                         Divider()
-                        KeyValueRow(label: "路径", value: FileTools.relativePath(for: entry.url))
+                        KeyValueRow(label: L.t("路径"), value: FileTools.relativePath(for: entry.url))
                         Divider()
-                        KeyValueRow(label: "修改时间", value: formattedDate(entry.modified))
+                        KeyValueRow(label: L.t("修改时间"), value: formattedDate(entry.modified))
                     }
 
-                    SectionCard(title: "哈希校验", icon: "number") {
-                        AccentButton(title: working ? "计算中…" : "计算 MD5 / SHA-1 / SHA-256 / SHA-512", icon: "lock.shield", disabled: working) {
+                    SectionCard(title: L.t("哈希校验"), icon: "number") {
+                        AccentButton(title: working ? L.t("计算中…") : L.t("计算 MD5 / SHA-1 / SHA-256 / SHA-512"), icon: "lock.shield", disabled: working) {
                             computeHashes()
                         }
                         ForEach(hashes.indices, id: \.self) { index in
@@ -257,11 +257,11 @@ struct FileDetailSheet: View {
                 .pagePadding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("文件详情")
+            .navigationTitle(L.t("文件详情"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
+                    Button(L.t("完成")) { dismiss() }
                 }
             }
             .toast($toast)
@@ -296,7 +296,7 @@ struct FileDetailSheet: View {
 struct FileHashView: View {
     @EnvironmentObject private var store: ToolStore
     @State private var files: [URL] = []
-    @State private var selectedName = "暂无文件"
+    @State private var selectedName = L.t("暂无文件")
     @State private var selectedURL: URL?
     @State private var results: [String: String] = [:]
     @State private var working = false
@@ -304,14 +304,14 @@ struct FileHashView: View {
 
     var body: some View {
         ToolPage {
-            SectionCard(title: "选择文件", icon: "folder") {
+            SectionCard(title: L.t("选择文件"), icon: "folder") {
                 if files.isEmpty {
-                    Text("未在「内部存储」或「DefaultTool输出」中找到文件。可先在文件页或图像工具中生成文件。")
+                    Text(L.t("未在「内部存储」或「DefaultTool输出」中找到文件。可先在文件页或图像工具中生成文件。"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
                     MenuPicker(
-                        label: "文件",
+                        label: L.t("文件"),
                         options: files.map { $0.lastPathComponent },
                         selection: Binding(
                             get: { selectedName },
@@ -322,7 +322,7 @@ struct FileHashView: View {
                         )
                     )
                 }
-                AccentButton(title: working ? "计算中…" : "计算全部摘要", icon: "number", disabled: selectedURL == nil || working) {
+                AccentButton(title: working ? L.t("计算中…") : L.t("计算全部摘要"), icon: "number", disabled: selectedURL == nil || working) {
                     compute()
                 }
             }

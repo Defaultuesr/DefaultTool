@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.data
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -19,6 +21,20 @@ data class NoteItem(
  */
 class ToolStore(context: Context) {
     private val prefs = context.getSharedPreferences("defaulttool_prefs", Context.MODE_PRIVATE)
+
+    init {
+        com.defaultuesr.defaulttool.i18n.Loc.init(context)
+        com.defaultuesr.defaulttool.i18n.Loc.applyPreference(prefs.getString("language", "system") ?: "system")
+    }
+
+    var language by mutableStateOf(prefs.getString("language", "system") ?: "system")
+        private set
+
+    fun updateLanguage(value: String) {
+        language = value
+        prefs.edit().putString("language", value).apply()
+        com.defaultuesr.defaulttool.i18n.Loc.applyPreference(value)
+    }
 
     var darkMode by mutableStateOf(prefs.getString("dark_mode", "system") ?: "system")
         private set
@@ -93,7 +109,7 @@ class ToolStore(context: Context) {
     }
 
     fun addNote(title: String, content: String) {
-        notes.add(0, NoteItem(title = title.ifBlank { "未命名笔记" }, content = content))
+        notes.add(0, NoteItem(title = title.ifBlank { Loc.t("未命名笔记") }, content = content))
         prefs.edit().putStringList("notes", notes.map { it.toJson() }).apply()
     }
 

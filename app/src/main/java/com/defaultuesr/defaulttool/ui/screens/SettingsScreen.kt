@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,7 +58,7 @@ fun SettingsScreen(
     showMessage: (String) -> Unit,
     onOpenGallery: () -> Unit
 ) {
-    val themes = listOf("跟随系统", "浅色", "深色", "Monet 动态取色")
+    val themes = listOf(Loc.t("跟随系统"), Loc.t("浅色"), Loc.t("深色"), Loc.t("Monet 动态取色"))
     val themeKeys = listOf("system", "light", "dark", "monet")
     var themeIndex by remember { mutableIntStateOf(themeKeys.indexOf(store.darkMode).coerceAtLeast(0)) }
     var dropdownIndex by remember { mutableIntStateOf(0) }
@@ -67,39 +69,55 @@ fun SettingsScreen(
     var confirmClear by remember { mutableStateOf(false) }
     val entries = listOf(
         DropdownEntry(listOf(
-            DropdownItem(text = "紧凑", onClick = { showMessage("已选择紧凑布局") }),
-            DropdownItem(text = "舒适", onClick = { showMessage("已选择舒适布局") }),
-            DropdownItem(text = "卡片", onClick = { showMessage("已选择卡片布局") })
+            DropdownItem(text = Loc.t("紧凑"), onClick = { showMessage(Loc.t("已选择紧凑布局")) }),
+            DropdownItem(text = Loc.t("舒适"), onClick = { showMessage(Loc.t("已选择舒适布局")) }),
+            DropdownItem(text = Loc.t("卡片"), onClick = { showMessage(Loc.t("已选择卡片布局")) })
         ))
     )
+
+    val languageKeys = com.defaultuesr.defaulttool.i18n.Loc.LANGUAGE_CODES
+    val languageOptions = languageKeys.map { com.defaultuesr.defaulttool.i18n.Loc.displayName(it) }
+    var languageIndex by remember { mutableIntStateOf(languageKeys.indexOf(store.language).coerceAtLeast(0)) }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SmallTitle("外观与主题")
+        SmallTitle(Loc.t("外观与主题"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column {
                 OverlayDropdownPreference(
-                    title = "主题模式",
-                    summary = "支持 Monet 壁纸动态取色",
+                    title = com.defaultuesr.defaulttool.i18n.Loc.t("语言"),
+                    summary = com.defaultuesr.defaulttool.i18n.Loc.t("支持 简体中文、繁體中文、English、日本語、한국어"),
+                    items = languageOptions,
+                    selectedIndex = languageIndex,
+                    onSelectedIndexChange = {
+                        languageIndex = it
+                        store.updateLanguage(languageKeys[it])
+                        showMessage(com.defaultuesr.defaulttool.i18n.Loc.f("语言已切换为 %s", com.defaultuesr.defaulttool.i18n.Loc.displayName(languageKeys[it])))
+                    }
+                )
+                HorizontalDivider()
+                OverlayDropdownPreference(
+                    title = Loc.t("主题模式"),
+                    summary = Loc.t("支持 Monet 壁纸动态取色"),
                     items = themes,
                     selectedIndex = themeIndex,
                     onSelectedIndexChange = {
                         themeIndex = it
                         store.updateDarkMode(themeKeys[it])
-                        showMessage("主题已切换：${themes[it]}")
+                        showMessage(Loc.f("主题已切换：%s", themes[it]))
                     }
                 )
                 HorizontalDivider()
                 SwitchPreference(
-                    title = "液态玻璃界面",
-                    summary = "启用 GlassTopAppBar 与 GlassNavigationBar（Android 13+）",
+                    title = Loc.t("液态玻璃界面"),
+                    summary = Loc.t("启用 GlassTopAppBar 与 GlassNavigationBar（Android 13+）"),
                     checked = store.glassEnabled,
-                    onCheckedChange = { store.updateGlassEnabled(it); showMessage(if (it) "已开启液态玻璃" else "已关闭液态玻璃") }
+                    onCheckedChange = { store.updateGlassEnabled(it); showMessage(if (it) Loc.t("已开启液态玻璃") else Loc.t("已关闭液态玻璃")) }
                 )
                 HorizontalDivider()
-                ArrowPreference(title = "MIUIX 组件展厅", summary = "查看全部基础、扩展、浮层与玻璃组件", onClick = onOpenGallery)
+                ArrowPreference(title = Loc.t("MIUIX 组件展厅"), summary = Loc.t("查看全部基础、扩展、浮层与玻璃组件"), onClick = onOpenGallery)
                 HorizontalDivider()
                 ColorPicker(
                     color = store.accentColor,
@@ -111,22 +129,22 @@ fun SettingsScreen(
                     onColorChanged = { store.updateAccentColor(it) },
                     modifier = Modifier.fillMaxWidth().height(70.dp).padding(horizontal = 12.dp)
                 )
-                Text("当前主题种子色：${com.defaultuesr.defaulttool.data.ImageTools.argbToHex(com.defaultuesr.defaulttool.data.ImageTools.composeColorToArgb(store.accentColor))}",
+                Text(Loc.f("当前主题种子色：%s", com.defaultuesr.defaulttool.data.ImageTools.argbToHex(com.defaultuesr.defaulttool.data.ImageTools.composeColorToArgb(store.accentColor))),
                     style = MiuixTheme.textStyles.footnote2, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             }
         }
 
-        SmallTitle("行为偏好")
+        SmallTitle(Loc.t("行为偏好"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column {
-                SwitchPreference(title = "自动记录剪贴板", summary = "仅在设备本地保存最近 20 条",
+                SwitchPreference(title = Loc.t("自动记录剪贴板"), summary = Loc.t("仅在设备本地保存最近 20 条"),
                     checked = store.autoCopy, onCheckedChange = { store.updateAutoCopy(it) })
                 HorizontalDivider()
-                CheckboxPreference(title = "首页默认仅显示收藏", checked = store.showFavoritesOnly,
+                CheckboxPreference(title = Loc.t("首页默认仅显示收藏"), checked = store.showFavoritesOnly,
                     onCheckedChange = { store.updateFavoritesOnly(it) })
                 HorizontalDivider()
-                RadioButtonPreference(title = "列表风格 A", selected = radio == 0, onClick = { radio = 0 })
-                RadioButtonPreference(title = "列表风格 B", selected = radio == 1, onClick = { radio = 1 })
+                RadioButtonPreference(title = Loc.t("列表风格 A"), selected = radio == 0, onClick = { radio = 0 })
+                RadioButtonPreference(title = Loc.t("列表风格 B"), selected = radio == 1, onClick = { radio = 1 })
                 HorizontalDivider()
                 SliderPreference(value = sliderValue, onValueChange = { sliderValue = it },
                     title = "SliderPreference", valueRange = 0f..1f, valueText = "%.2f".format(sliderValue))
@@ -135,41 +153,41 @@ fun SettingsScreen(
                     title = "RangeSliderPreference", valueRange = 0f..1f,
                     valueText = "%.1f - %.1f".format(rangeValue.start, rangeValue.endInclusive))
                 HorizontalDivider()
-                TextFieldPreference(state = rememberTextFieldState(""), title = "TextFieldPreference", placeholder = "输入自定义备注")
+                TextFieldPreference(state = rememberTextFieldState(""), title = "TextFieldPreference", placeholder = Loc.t("输入自定义备注"))
                 HorizontalDivider()
-                OverlayDropdownPreference(title = "OverlayDropdownPreference", items = listOf("默认", "简洁", "丰富"),
+                OverlayDropdownPreference(title = "OverlayDropdownPreference", items = listOf(Loc.t("默认"), Loc.t("简洁"), Loc.t("丰富")),
                     selectedIndex = dropdownIndex, onSelectedIndexChange = { dropdownIndex = it })
                 HorizontalDivider()
                 OverlaySpinnerPreference(title = "OverlaySpinnerPreference",
-                    items = listOf("默认", "简洁", "丰富").map { DropdownItem(text = it) },
+                    items = listOf(Loc.t("默认"), Loc.t("简洁"), Loc.t("丰富")).map { DropdownItem(text = it) },
                     selectedIndex = dropdownIndex, onSelectedIndexChange = { dropdownIndex = it })
                 HorizontalDivider()
-                WindowDropdownPreference(title = "WindowDropdownPreference", items = listOf("默认", "简洁", "丰富"),
+                WindowDropdownPreference(title = "WindowDropdownPreference", items = listOf(Loc.t("默认"), Loc.t("简洁"), Loc.t("丰富")),
                     selectedIndex = dropdownIndex, onSelectedIndexChange = { dropdownIndex = it })
                 HorizontalDivider()
                 WindowSpinnerPreference(title = "WindowSpinnerPreference",
-                    items = listOf("默认", "简洁", "丰富").map { DropdownItem(text = it) },
+                    items = listOf(Loc.t("默认"), Loc.t("简洁"), Loc.t("丰富")).map { DropdownItem(text = it) },
                     selectedIndex = dropdownIndex, onSelectedIndexChange = { dropdownIndex = it })
                 HorizontalDivider()
                 Row(modifier = Modifier.padding(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Checkbox(checked = check, onCheckedChange = { check = it })
                     Spacer(Modifier.width(8.dp))
-                    Text("启用浮动快捷按钮", style = MiuixTheme.textStyles.body2)
+                    Text(Loc.t("启用浮动快捷按钮"), style = MiuixTheme.textStyles.body2)
                     Spacer(Modifier.weight(1f))
                     Switch(checked = check, onCheckedChange = { check = it })
                 }
             }
         }
 
-        SmallTitle("数据与关于")
+        SmallTitle(Loc.t("数据与关于"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("DefaultTool v1.0.0", style = MiuixTheme.textStyles.subtitle)
-                Text("基于 MIUIX Compose UI（0.9.5-rc08）打造的全能安卓工具箱，覆盖全部基础组件、扩展组件、Overlay/Window 浮层与 Glass 玻璃组件。所有数据仅保存在本地。",
+                Text(Loc.t("基于 MIUIX Compose UI（0.9.5-rc08）打造的全能安卓工具箱，覆盖全部基础组件、扩展组件、Overlay/Window 浮层与 Glass 玻璃组件。所有数据仅保存在本地。"),
                     style = MiuixTheme.textStyles.body2)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { confirmClear = true }) { Text("清理本地便签与历史") }
-                    TextButton(text = "组件展厅", onClick = onOpenGallery)
+                    Button(onClick = { confirmClear = true }) { Text(Loc.t("清理本地便签与历史")) }
+                    TextButton(text = Loc.t("组件展厅"), onClick = onOpenGallery)
                 }
             }
         }
@@ -178,17 +196,17 @@ fun SettingsScreen(
 
     OverlayDialog(
         show = confirmClear,
-        title = "确认清理",
-        summary = "将删除本地便签与剪贴板历史，此操作不可恢复。",
+        title = Loc.t("确认清理"),
+        summary = Loc.t("将删除本地便签与剪贴板历史，此操作不可恢复。"),
         onDismissRequest = { confirmClear = false }
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             Button(onClick = {
                 store.clearNotes(); store.clearClipboard(); confirmClear = false
-                showMessage("本地数据已清理")
-            }, modifier = Modifier.fillMaxWidth()) { Text("确认清理") }
+                showMessage(Loc.t("本地数据已清理"))
+            }, modifier = Modifier.fillMaxWidth()) { Text(Loc.t("确认清理")) }
             Spacer(Modifier.height(8.dp))
-            TextButton(text = "取消", onClick = { confirmClear = false }, modifier = Modifier.fillMaxWidth())
+            TextButton(text = Loc.t("取消"), onClick = { confirmClear = false }, modifier = Modifier.fillMaxWidth())
         }
     }
 }

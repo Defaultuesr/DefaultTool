@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,57 +47,57 @@ fun NotesPanel(store: ToolStore, showMessage: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SmallTitle("新建本地便签")
+        SmallTitle(Loc.t("新建本地便签"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextField(value = title, onValueChange = { title = it }, label = "标题", modifier = Modifier.fillMaxWidth())
-                TextField(value = content, onValueChange = { content = it }, label = "内容", modifier = Modifier.fillMaxWidth().height(120.dp))
+                TextField(value = title, onValueChange = { title = it }, label = Loc.t("标题"), modifier = Modifier.fillMaxWidth())
+                TextField(value = content, onValueChange = { content = it }, label = Loc.t("内容"), modifier = Modifier.fillMaxWidth().height(120.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
-                        if (content.isBlank()) showMessage("请输入便签内容")
+                        if (content.isBlank()) showMessage(Loc.t("请输入便签内容"))
                         else {
                             store.addNote(title, content)
                             title = ""; content = ""
-                            showMessage("便签已保存到本地")
+                            showMessage(Loc.t("便签已保存到本地"))
                         }
-                    }) { Text("保存便签") }
-                    TextButton(text = "粘贴剪贴板", onClick = {
-                        if (clipText.isNotBlank()) { content = content + if (content.isBlank()) "" else "\n" + clipText; showMessage("已粘贴") }
-                        else showMessage("剪贴板为空")
+                    }) { Text(Loc.t("保存便签")) }
+                    TextButton(text = Loc.t("粘贴剪贴板"), onClick = {
+                        if (clipText.isNotBlank()) { content = content + if (content.isBlank()) "" else "\n" + clipText; showMessage(Loc.t("已粘贴")) }
+                        else showMessage(Loc.t("剪贴板为空"))
                     })
                 }
             }
         }
 
-        SmallTitle("剪贴板历史（${store.clipboardHistory.size}）")
+        SmallTitle(Loc.f("剪贴板历史（%d）", store.clipboardHistory.size))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column {
                 if (store.clipboardHistory.isEmpty()) {
-                    Text("暂无历史，复制文本后会自动记录", style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(14.dp))
+                    Text(Loc.t("暂无历史，复制文本后会自动记录"), style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(14.dp))
                 } else {
                     store.clipboardHistory.take(10).forEach { item ->
                         Surface(modifier = Modifier.fillMaxWidth(), onClick = {
                             clipboard.setText(AnnotatedString(item))
-                            showMessage("已复制到剪贴板")
+                            showMessage(Loc.t("已复制到剪贴板"))
                         }) {
                             Row(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(item.take(80), style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f), maxLines = 2)
-                                IconButton(onClick = { store.clipboardHistory.remove(item); store.clearClipboard(); showMessage("已清空历史") }) {
-                                    Icon(AppIcons.Delete, contentDescription = "清空")
+                                IconButton(onClick = { store.clipboardHistory.remove(item); store.clearClipboard(); showMessage(Loc.t("已清空历史")) }) {
+                                    Icon(AppIcons.Delete, contentDescription = Loc.t("清空"))
                                 }
                             }
                         }
                         HorizontalDivider()
                     }
-                    TextButton(text = "清空剪贴板历史", onClick = { store.clearClipboard(); showMessage("历史已清空") }, modifier = Modifier.padding(12.dp))
+                    TextButton(text = Loc.t("清空剪贴板历史"), onClick = { store.clearClipboard(); showMessage(Loc.t("历史已清空")) }, modifier = Modifier.padding(12.dp))
                 }
             }
         }
 
-        SmallTitle("我的便签（${store.notes.size}）")
+        SmallTitle(Loc.f("我的便签（%d）", store.notes.size))
         if (store.notes.isEmpty()) {
             Card(modifier = Modifier.fillMaxWidth()) {
-                Text("还没有便签", style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(16.dp))
+                Text(Loc.t("还没有便签"), style = MiuixTheme.textStyles.body2, modifier = Modifier.padding(16.dp))
             }
         } else {
             store.notes.forEach { note ->
@@ -105,18 +107,18 @@ fun NotesPanel(store: ToolStore, showMessage: (String) -> Unit) {
                             Text(note.title, style = MiuixTheme.textStyles.subtitle, modifier = Modifier.weight(1f))
                             IconButton(onClick = {
                                 clipboard.setText(AnnotatedString(note.content))
-                                showMessage("已复制便签内容")
-                            }) { Icon(AppIcons.Copy, contentDescription = "复制") }
+                                showMessage(Loc.t("已复制便签内容"))
+                            }) { Icon(AppIcons.Copy, contentDescription = Loc.t("复制")) }
                             Spacer(Modifier.width(4.dp))
-                            IconButton(onClick = { store.deleteNote(note.id); showMessage("便签已删除") }) {
-                                Icon(AppIcons.Delete, contentDescription = "删除")
+                            IconButton(onClick = { store.deleteNote(note.id); showMessage(Loc.t("便签已删除")) }) {
+                                Icon(AppIcons.Delete, contentDescription = Loc.t("删除"))
                             }
                         }
                         Text(note.content, style = MiuixTheme.textStyles.body2)
                     }
                 }
             }
-            TextButton(text = "清空全部便签", onClick = { store.clearNotes(); showMessage("便签已清空") })
+            TextButton(text = Loc.t("清空全部便签"), onClick = { store.clearNotes(); showMessage(Loc.t("便签已清空")) })
         }
         Spacer(Modifier.height(48.dp))
     }

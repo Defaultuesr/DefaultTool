@@ -1,5 +1,7 @@
 package com.defaultuesr.defaulttool.ui.screens
 
+
+import com.defaultuesr.defaulttool.i18n.Loc
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import android.net.Uri
@@ -72,7 +74,7 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
         if (result != null) {
             bitmap = ImageTools.loadBitmap(context, result, 2048)
             dominant = bitmap?.let { ImageTools.dominantColors(it) } ?: emptyList()
-            showMessage("图片已载入")
+            showMessage(Loc.t("图片已载入"))
         }
     }
 
@@ -80,23 +82,23 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SmallTitle("图片压缩 · 九宫格切图 · 主色提取")
+        SmallTitle(Loc.t("图片压缩 · 九宫格切图 · 主色提取"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Button(onClick = { pickImage.launch("image/*") }) { Text("选择图片") }
+                    Button(onClick = { pickImage.launch("image/*") }) { Text(Loc.t("选择图片")) }
                     Spacer(Modifier.width(8.dp))
                     bitmap?.let {
                         Text("${it.width}×${it.height} · ${TextTools.formatBytes(it.byteCount.toLong())}",
                             style = MiuixTheme.textStyles.body2)
-                    } ?: Text("未选择图片", style = MiuixTheme.textStyles.body2)
+                    } ?: Text(Loc.t("未选择图片"), style = MiuixTheme.textStyles.body2)
                 }
                 bitmap?.let { bmp ->
-                    Image(bitmap = bmp.asImageBitmap(), contentDescription = "预览",
+                    Image(bitmap = bmp.asImageBitmap(), contentDescription = Loc.t("预览"),
                         modifier = Modifier.fillMaxWidth().height(180.dp), contentScale = ContentScale.Fit)
-                    Text("压缩质量：${(quality * 100).toInt()}%", style = MiuixTheme.textStyles.body2)
+                    Text(Loc.f("压缩质量：%d%%", (quality * 100).toInt()), style = MiuixTheme.textStyles.body2)
                     Slider(value = quality, onValueChange = { quality = it })
-                    Text("最大边长比例：${(maxDim * 100).toInt()}%（上限 2048px）", style = MiuixTheme.textStyles.body2)
+                    Text(Loc.f("最大边长比例：%d%%（上限 2048px）", (maxDim * 100).toInt()), style = MiuixTheme.textStyles.body2)
                     Slider(value = maxDim, onValueChange = { maxDim = it })
                     val maxPx = (2048 * maxDim).toInt().coerceAtLeast(128)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -104,26 +106,26 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
                             val out = ImageTools.compress(bmp, (quality * 100).toInt(), maxPx)
                             val saved = FileTools.saveBitmap(context, out, "dt_compressed_${System.currentTimeMillis()}.png")
                             if (saved != null) {
-                                store.addClipboard("已保存压缩图到 Download/DefaultTool")
-                                showMessage("压缩图已保存 · ${out.width}×${out.height}")
-                            } else showMessage("保存失败，请检查存储权限")
-                        }) { Text("压缩并保存") }
-                        TextButton(text = "九宫格切图", onClick = {
+                                store.addClipboard(Loc.t("已保存压缩图到 Download/DefaultTool"))
+                                showMessage(Loc.f("压缩图已保存 · %d×%d", out.width, out.height))
+                            } else showMessage(Loc.t("保存失败，请检查存储权限"))
+                        }) { Text(Loc.t("压缩并保存")) }
+                        TextButton(text = Loc.t("九宫格切图"), onClick = {
                             val tiles = ImageTools.splitGrid(bmp, 3)
                             tiles.forEachIndexed { i, tile ->
                                 FileTools.saveBitmap(context, tile, "dt_grid_${System.currentTimeMillis()}_$i.png")
                             }
-                            showMessage("已生成并保存 ${tiles.size} 张切图")
+                            showMessage(Loc.f("已生成并保存 %d 张切图", tiles.size))
                         })
                     }
                 }
                 if (dominant.isNotEmpty()) {
                     HorizontalDivider()
-                    Text("MD3 主色提取", style = MiuixTheme.textStyles.subtitle)
+                    Text(Loc.t("MD3 主色提取"), style = MiuixTheme.textStyles.subtitle)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         dominant.forEach { c ->
                             Surface(modifier = Modifier.size(42.dp), color = Color(c),
-                                onClick = { pickedColor = Color(c); showMessage("已选色 ${ImageTools.argbToHex(c)}") }) {
+                                onClick = { pickedColor = Color(c); showMessage(Loc.f("已选色 %s", ImageTools.argbToHex(c))) }) {
                                 Box(Modifier.size(42.dp))
                             }
                         }
@@ -132,33 +134,33 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
             }
         }
 
-        SmallTitle("二维码生成")
+        SmallTitle(Loc.t("二维码生成"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextField(value = qrText, onValueChange = { qrText = it }, label = "二维码内容", modifier = Modifier.fillMaxWidth())
+                TextField(value = qrText, onValueChange = { qrText = it }, label = Loc.t("二维码内容"), modifier = Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
                         qrBitmap = ImageTools.qrBitmap(qrText, 512,
                             ImageTools.composeColorToArgb(pickedColor), AndroidColor.WHITE)
-                    }) { Text("生成二维码") }
+                    }) { Text(Loc.t("生成二维码")) }
                     qrBitmap?.let { qr ->
-                        TextButton(text = "保存 PNG", onClick = {
+                        TextButton(text = Loc.t("保存 PNG"), onClick = {
                             val saved = FileTools.saveBitmap(context, qr, "dt_qr_${System.currentTimeMillis()}.png")
                             if (saved != null) {
                                 FileTools.shareFile(context, saved, "image/png")
-                                showMessage("二维码已保存")
-                            } else showMessage("二维码保存失败")
+                                showMessage(Loc.t("二维码已保存"))
+                            } else showMessage(Loc.t("二维码保存失败"))
                         })
                     }
                 }
                 qrBitmap?.let {
-                    Image(bitmap = it.asImageBitmap(), contentDescription = "二维码",
+                    Image(bitmap = it.asImageBitmap(), contentDescription = Loc.t("二维码"),
                         modifier = Modifier.size(180.dp))
                 }
             }
         }
 
-        SmallTitle("取色 · 纯色图片生成")
+        SmallTitle(Loc.t("取色 · 纯色图片生成"))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Surface(modifier = Modifier.fillMaxWidth().height(52.dp), color = pickedColor) {
@@ -171,7 +173,7 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
                 ColorPicker(color = pickedColor, onColorChanged = { pickedColor = it }, modifier = Modifier.fillMaxWidth().height(120.dp))
                 ColorPalette(color = pickedColor, onColorChanged = { pickedColor = it }, modifier = Modifier.fillMaxWidth().height(80.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("宽 ${solidWidth} · 高 ${solidHeight}", style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
+                    Text(Loc.f("宽 %d · 高 %d", solidWidth, solidHeight), style = MiuixTheme.textStyles.body2, modifier = Modifier.weight(1f))
                     NumberPicker(value = solidWidth / 64, onValueChange = { solidWidth = it * 64 }, range = 1..32, modifier = Modifier.height(100.dp))
                     NumberPicker(value = solidHeight / 64, onValueChange = { solidHeight = it * 64 }, range = 1..32, modifier = Modifier.height(100.dp))
                 }
@@ -179,10 +181,10 @@ fun ImageToolsPanel(store: ToolStore, showMessage: (String) -> Unit) {
                     Button(onClick = {
                         val bmp = ImageTools.solidColor(solidWidth, solidHeight, ImageTools.composeColorToArgb(pickedColor))
                         val uri = FileTools.saveBitmap(context, bmp, "dt_solid_${System.currentTimeMillis()}.png")
-                        if (uri != null) showMessage("纯色图片已保存") else showMessage("保存失败")
-                    }) { Text("生成纯色图") }
-                    IconButton(onClick = { store.updateAccentColor(pickedColor); showMessage("已设为主题种子色") }) {
-                        Icon(AppIcons.Palette, contentDescription = "设为主题色")
+                        if (uri != null) showMessage(Loc.t("纯色图片已保存")) else showMessage(Loc.t("保存失败"))
+                    }) { Text(Loc.t("生成纯色图")) }
+                    IconButton(onClick = { store.updateAccentColor(pickedColor); showMessage(Loc.t("已设为主题种子色")) }) {
+                        Icon(AppIcons.Palette, contentDescription = Loc.t("设为主题色"))
                     }
                 }
             }
