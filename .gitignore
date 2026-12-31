@@ -9,3 +9,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+*.apk
+*.ipa
+ios/build
