@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 enum ToolCategory: String, CaseIterable, Identifiable {
     case calc = "计算"
