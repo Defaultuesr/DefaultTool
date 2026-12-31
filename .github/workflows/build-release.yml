@@ -57,10 +57,10 @@ jobs:
           else
             TAG="v1.0.0"
           fi
-          cp app/build/outputs/apk/release/app-release.apk "DefaultTool-${TAG#v}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "DefaultTool-v${TAG#v}.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "DefaultTool-${TAG#v}.apk" --clobber
-            echo "uploaded DefaultTool-${TAG#v}.apk -> release $TAG"
+            gh release upload "$TAG" "DefaultTool-v${TAG#v}.apk" --clobber
+            echo "uploaded DefaultTool-v${TAG#v}.apk -> release $TAG"
           else
             echo "release $TAG not found, skip attach"
           fi
